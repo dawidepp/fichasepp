@@ -109,6 +109,13 @@ aside h3{font:700 17px/1.2 Rubik,sans-serif;margin:0 0 10px}
 .wa{display:flex;align-items:center;justify-content:center;text-decoration:none;background:#1f8a4c}
 .wa[hidden]{display:none}
 .toProfe{margin-top:22px;background:transparent;color:var(--ok);border:1.5px solid var(--ok)}
+.done input{height:48px;width:min(260px,100%);border:1.5px solid var(--line);border-radius:12px;padding:0 14px;font:16px Inter,sans-serif;background:var(--bg);color:var(--ink);text-align:center}
+.done .es{font-size:13px;font-style:italic;color:var(--soft)}
+.clave{margin-top:14px;text-align:center;display:grid;gap:10px;justify-items:center}
+.clave[hidden],.clave [hidden]{display:none}
+.linkish{background:none;border:0;color:var(--soft);text-decoration:underline;font:14px Inter,sans-serif;padding:6px;cursor:pointer}
+.clave input{height:44px;width:min(260px,100%);border:1.5px solid var(--line);border-radius:12px;padding:0 14px;font:16px Inter,sans-serif;background:var(--bg);color:var(--ink);text-align:center}
+.clave p{margin:0;font-size:14px}
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
 </style>
 
@@ -137,6 +144,12 @@ aside h3{font:700 17px/1.2 Rubik,sans-serif;margin:0 0 10px}
       </div>
       <pre id="summary" hidden></pre>
       <a class="big wa toProfe" id="wa" href="#" target="_blank" rel="noopener">Enviar resumen al profe</a>
+      <div class="clave" id="clave" hidden>
+        <button class="linkish" id="claveBtn">¿Tienes una clave nueva?</button>
+        <input id="claveIn" placeholder="Escribe la clave" autocomplete="off" autocapitalize="off" hidden>
+        <button class="big" id="claveOk" hidden>Desbloquear</button>
+        <p id="claveMsg" aria-live="polite"></p>
+      </div>
     </section>
   </div>
 </div>
@@ -185,6 +198,17 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
 
+// Modo general (kopa, 2026-12-03): un enlace para todos los alumnos. La app pide el nombre la primera vez;
+// la clase 1 está abierta y cada clase siguiente se desbloquea con su clave (CLAVES = {id de clase: "clave"}), que el profe da en clase.
+const GENERAL=false, CLAVES={};
+const TODAS=CLASES.slice();
+const norm=t=>String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"");
+if(GENERAL){
+  // progreso de una app personal anterior en este mismo navegador: se aprovecha
+  if(!Object.keys(store).length){try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k!==KEY&&k.indexOf("fichas-es-v1-")===0){store=JSON.parse(localStorage.getItem(k))||{};save();break}}}catch(e){}}
+  const abierta=c=>c===TODAS[0]||(store.unl||[]).includes(c.id);
+  for(let i=CLASES.length-1;i>=0;i--)if(!abierta(CLASES[i]))CLASES.splice(i,1);
+}
 // Sin bloques por clase: todas las palabras en un solo recorrido; "clase" = la última, para el objetivo y el resumen
 const clase=CLASES[CLASES.length-1];
 let queue=[], cur=null, flipped=false, extra=false, rescuedToday=0;
@@ -336,7 +360,26 @@ function summary(){
 if($("alumno")){$("alumno").value=store.name||"";$("alumno").oninput=e=>{store.name=e.target.value.slice(0,40);save();summary();renderGoal()}}
 
 [0,1,2].forEach(i=>$("b"+i).onclick=()=>answer(i));
-build(false);
+function pedirNombre(){
+  $("wa").hidden=true;
+  $("slot").innerHTML=`<div class="done"><h2>¡Hola!</h2><p>¿Cómo te llamas?<br><span class="es">Jak masz na imię?</span></p><input id="nombreIn" autocomplete="given-name" maxlength="40" placeholder="Tu nombre"><button class="big" id="nombreOk">Empezar</button></div>`;
+  const go=()=>{const v=$("nombreIn").value.trim();if(!v){$("nombreIn").focus();return}store.name=v.slice(0,40);save();build(false)};
+  $("nombreOk").onclick=go;$("nombreIn").onkeydown=e=>{if(e.key==="Enter")go()};
+}
+function initClave(){
+  const cerradas=()=>TODAS.filter(c=>!CLASES.includes(c)&&CLAVES[c.id]);
+  if(!GENERAL||!cerradas().length)return;
+  $("clave").hidden=false;
+  $("claveBtn").onclick=()=>{$("claveIn").hidden=false;$("claveOk").hidden=false;$("claveBtn").hidden=true;$("claveIn").focus()};
+  const probar=()=>{const v=norm($("claveIn").value);if(!v)return;
+    const c=cerradas().find(c=>norm(CLAVES[c.id])===v);
+    if(!c){$("claveMsg").textContent="Esa clave no es correcta.";return}
+    store.unl=Array.from(new Set((store.unl||[]).concat(TODAS.filter(x=>x.id<=c.id).map(x=>x.id))));save();
+    $("claveMsg").textContent="¡"+c.titulo.split(" · ")[0]+" desbloqueada! Ya tienes sus palabras.";setTimeout(()=>location.reload(),1200)};
+  $("claveOk").onclick=probar;$("claveIn").onkeydown=e=>{if(e.key==="Enter")probar()};
+}
+initClave();
+if(GENERAL&&!store.name){render();pedirNombre()}else build(false);
 }
 </script>
 
