@@ -144,6 +144,12 @@ aside h3{font:700 17px/1.2 Rubik,sans-serif;margin:0 0 10px}
       </div>
       <pre id="summary" hidden></pre>
       <a class="big wa toProfe" id="wa" href="#" target="_blank" rel="noopener">Enviar resumen al profe</a>
+      <div class="clave" id="recu" hidden>
+        <button class="linkish" id="recuBtn">¿Ya usabas la app en otro móvil? Recuperar progreso</button>
+        <input id="recuIn" placeholder="Pega aquí el código de copia" autocomplete="off" autocapitalize="off" spellcheck="false" hidden>
+        <button class="big" id="recuOk" hidden>Recuperar</button>
+        <p id="recuMsg" aria-live="polite"></p>
+      </div>
       <div class="clave" id="clave" hidden>
         <button class="linkish" id="claveBtn">¿Tienes una clave nueva?</button>
         <input id="claveIn" placeholder="Escribe la clave" autocomplete="off" autocapitalize="off" hidden>
@@ -281,7 +287,7 @@ function answer(q){
     else{s.iv=s.iv<1?1:s.iv<3?3:Math.min(MAXD,Math.round(s.iv*s.ef));s.ef=Math.min(EFMAX,s.ef+.05)}
     s.box=boxOf(s.iv);s.due=addDays(s.iv);
   }
-  markDay(cur.c);const sorpresa=extraHit();save();if(sorpresa)showCurio();else next();
+  markDay(cur.c);const sorpresa=extraHit();save();$("recu").hidden=true;if(sorpresa)showCurio();else next();
 }
 
 function render(){
@@ -353,7 +359,7 @@ function summary(){
   const fl=w=>(st({c:clase,w,d:"es"}).fails||0)+(st({c:clase,w,d:"pl"}).fails||0);
   const hard=ws.filter(w=>fl(w)>0).sort((a,b)=>fl(b)-fl(a)).slice(0,5).map(w=>w[0]+" ("+fl(w)+")");
   const ok=progreso().ok;
-  const t="¡Hola! "+(n?"Soy "+n+". ":"")+"Mi resumen de fichas:\nÚltima clase: "+clase.titulo+"\nDías practicando las palabras nuevas: "+dias+"\nES → PL (la reconoce): "+line(es)+"\nPL → ES (la dice en español): "+line(pl)+"\nMás falladas: "+(hard.length?hard.join(", "):"ninguna")+"\n"+(ok?"✅ ¡"+LISTA[0].toUpperCase()+LISTA.slice(1)+" para la clase!":"⚠️ Aún no: objetivo reconocer "+Math.ceil(OBJ*N)+" de "+N+" (ES → PL)");
+  const t="¡Hola! "+(n?"Soy "+n+". ":"")+"Mi resumen de fichas:\nÚltima clase: "+clase.titulo+"\nDías practicando las palabras nuevas: "+dias+"\nES → PL (la reconoce): "+line(es)+"\nPL → ES (la dice en español): "+line(pl)+"\nMás falladas: "+(hard.length?hard.join(", "):"ninguna")+"\n"+(ok?"✅ ¡"+LISTA[0].toUpperCase()+LISTA.slice(1)+" para la clase!":"⚠️ Aún no: objetivo reconocer "+Math.ceil(OBJ*N)+" de "+N+" (ES → PL)")+"\n🔑 Copia: "+copia();
   $("summary").textContent=t;
   $("wa").href=waLink(t);
 }
@@ -378,6 +384,39 @@ function initClave(){
     $("claveMsg").textContent="¡"+c.titulo.split(" · ")[0]+" desbloqueada! Ya tienes sus palabras.";setTimeout(()=>location.reload(),1200)};
   $("claveOk").onclick=probar;$("claveIn").onkeydown=e=>{if(e.key==="Enter")probar()};
 }
+// Copia de seguridad del progreso (kopa, 2026-12-03): va al final del resumen de WhatsApp.
+// Formato F1_<clase>:<2 letras por palabra (ES y PL)>_..._k<curiosidades vistas>. Cada letra = nivel (0-5) y última respuesta del día.
+const B36="0123456789abcdefghijklmn";
+function copia(){
+  const lqI=s=>!s||s.lq===undefined?0:s.lq+1;
+  const ch=it=>{const s=store[kOf(it)];return B36[(s&&s.box?Math.min(5,s.box):0)*4+lqI(s)]};
+  const parts=["F1"].concat(CLASES.map(c=>c.id+":"+c.palabras.map(w=>ch({c,w,d:"es"})+ch({c,w,d:"pl"})).join("")));
+  if((store.curS||[]).length)parts.push("k"+store.curS.join(","));
+  return parts.join("_");
+}
+function restaurar(txt){
+  const m=String(txt||"").match(/F1(_[0-9]+:[0-9a-n]*)+(_k[0-9,]*)?/i);if(!m)return false;
+  const IV=[0,1,3,7,14,30], ayer=addDays(-1), nuevo={};let n=0;
+  m[0].toLowerCase().split("_").slice(1).forEach(p=>{
+    if(p[0]==="k"){nuevo.curS=p.slice(1).split(",").filter(x=>x!=="").map(Number);return}
+    const [id,cs]=p.split(":"),c=CLASES.find(x=>String(x.id)===id);if(!c)return;
+    c.palabras.forEach((w,i)=>["es","pl"].forEach((d,j)=>{const v=B36.indexOf(cs[2*i+j]);if(v<=0)return;
+      const box=Math.floor(v/4),lq=v%4,s={box,iv:IV[box],ef:EF0,due:addDays(Math.floor(IV[box]/2))};
+      if(lq)s.lq=lq-1;if(box||lq)s.last=ayer;if(d==="es"&&(lq===3||box>=2||B36.indexOf(cs[2*i+1])>0))s.okd=ayer;
+      nuevo[kOf({c,w,d})]=s;n++}))});
+  if(!n&&!nuevo.curS)return false;
+  ["name","unl"].forEach(k=>{if(store[k]!==undefined)nuevo[k]=store[k]});
+  store=nuevo;save();return true;
+}
+function initRecu(){
+  const vacia=!Object.keys(store).some(k=>k.indexOf("|")>0&&store[k]&&(store[k].box>0||store[k].lq!==undefined));
+  if(!vacia)return;
+  $("recu").hidden=false;
+  $("recuBtn").onclick=()=>{$("recuIn").hidden=false;$("recuOk").hidden=false;$("recuBtn").hidden=true;$("recuIn").focus()};
+  const ir=()=>{if(restaurar($("recuIn").value)){$("recuMsg").textContent="¡Progreso recuperado!";setTimeout(()=>location.reload(),1200)}else $("recuMsg").textContent="No encuentro un código de copia válido."};
+  $("recuOk").onclick=ir;$("recuIn").onkeydown=e=>{if(e.key==="Enter")ir()};
+}
+initRecu();
 initClave();
 if(GENERAL&&!store.name){render();pedirNombre()}else build(false);
 }
