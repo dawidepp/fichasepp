@@ -30,8 +30,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-u
 button{font:inherit;color:inherit;cursor:pointer}
 .app{min-height:100%;display:grid;grid-template-rows:auto 1fr auto;gap:14px;padding-block:calc(14px + env(safe-area-inset-top,0px)) calc(14px + env(safe-area-inset-bottom,0px));padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1100px;margin:0 auto}
 header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;width:100%;max-width:640px;margin-inline:auto}
-h1{font:800 clamp(26px,5vw,34px)/1.05 Rubik,sans-serif;letter-spacing:-.02em;margin:0}
-h1 span{color:var(--red)}
+h1{font:800 clamp(19px,3.7vw,25px)/1.15 Rubik,sans-serif;letter-spacing:-.01em;margin:0}
+h1 span{color:var(--red);font-size:clamp(26px,5vw,34px);letter-spacing:-.02em}
 .goal{display:grid;gap:4px;margin:0 0 12px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-size:14px;color:var(--soft)}
 .goal b{color:var(--ink);font-weight:600}
 .goal .bar{height:8px;border-radius:4px;background:color-mix(in srgb,var(--sun) 22%,var(--card));overflow:hidden;margin-top:4px}
