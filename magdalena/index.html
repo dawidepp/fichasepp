@@ -217,13 +217,9 @@ const bothBox=(c,w)=>{const a=st({c,w,d:"es"}).box,b=st({c,w,d:"pl"}).box;return
 const started=c=>c.palabras.some(w=>{const s=store[c.id+"|"+w[0]];return s&&s.box>0});
 const ALL=()=>CLASES.flatMap(items);
 
-// Un día de práctica cuenta cuando el alumno contesta al menos MINF fichas ese día (kopa, 2026-12-03)
-const MINF=20;
-const hoyN=()=>store.hoy&&store.hoy.d===today()?store.hoy.n:0;
-function markDay(c){const t=today();let h=store.hoy;if(!h||h.d!==t)h=store.hoy={d:t,n:0,c:[]};h.n++;if(c&&!h.c.includes(c.id))h.c.push(c.id);
-  if(h.n<MINF)return;
-  store.days=store.days||[];if(!store.days.includes(t)){store.days.push(t);store.days=store.days.slice(-60)}
-  store.dc=store.dc||{};h.c.forEach(id=>{const a=store.dc[id]=store.dc[id]||[];if(!a.includes(t))a.push(t)})}
+// Días con al menos una respuesta: solo es información para el profe en el resumen (ya no es parte del objetivo)
+function markDay(c){store.days=store.days||[];if(!store.days.includes(today())){store.days.push(today());store.days=store.days.slice(-60)}
+  if(c){store.dc=store.dc||{};const a=store.dc[c.id]=store.dc[c.id]||[];if(!a.includes(today()))a.push(today())}}
 // Días practicando las palabras nuevas (las de la última clase): cuentan desde que llegan, sean de la semana que sean
 function diasNuevas(){const a=store.dc&&store.dc[clase.id];return a?a.length:(clase===CLASES[0]?(store.days||[]).length:0)}
 function weekStart(){const d=new Date();const day=(d.getDay()+6)%7;const mon=new Date(d);mon.setDate(d.getDate()-day);return ymd(mon)}
@@ -268,9 +264,7 @@ function render(){
   summary();renderGoal();
   ["b0","b1","b2"].forEach(id=>$(id).disabled=!(cur&&flipped));
   if(!cur){
-    const falta=MINF-hoyN();
-    $("slot").innerHTML=falta>0?`<div class="done"><h2>¡Muy bien!</h2><p>Ya no te quedan fichas pendientes. Para que hoy cuente como día de práctica, contesta ${falta} ${falta===1?"ficha":"fichas"} más.</p><button class="big" id="again">Seguir practicando</button></div>`
-    :`<div class="done"><h2>¡Hecho por hoy!</h2><p>Has repasado todas las fichas de hoy. ¡Qué guay!<br>${rescuedToday?`<b>Hoy has rescatado ${rescuedToday} ${rescuedToday===1?"palabra":"palabras"} que no veías desde hacía más de una semana.</b><br>`:""}¿Te apetece más? Puedes seguir practicando: las fichas que falles volverán antes.</p><button class="big" id="again">Seguir practicando</button></div>`;
+    $("slot").innerHTML=`<div class="done"><h2>¡Hecho por hoy!</h2><p>Has repasado todas las fichas de hoy. ¡Qué guay!<br>${rescuedToday?`<b>Hoy has rescatado ${rescuedToday} ${rescuedToday===1?"palabra":"palabras"} que no veías desde hacía más de una semana.</b><br>`:""}¿Te apetece más? Puedes seguir practicando: las fichas que falles volverán antes.</p><button class="big" id="again">Seguir practicando</button></div>`;
     $("again").onclick=()=>build(true);
     return;
   }
@@ -287,14 +281,15 @@ function render(){
   card.onkeydown=e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();card.click()}};
 }
 
-// Objetivo para la clase (se puede cambiar por alumno en alumnos/alumnos.json): reconocer el OBJ de las palabras (ES → PL, primera respuesta del último día) y practicar DIAS días en los últimos 7
-const OBJ=0.7, DIAS=3, LISTA="lista";
-function progreso(){const ws=clase.palabras,N=ws.length,meta=Math.ceil(OBJ*N),ya=ws.filter(w=>estado(clase,w,"es")==="sabe").length,dias=diasNuevas();return {N,meta,ya,dias,ok:ya>=meta&&dias>=DIAS}}
+// Objetivo para la clase (kopa, 2026-12-03): reconocer las palabras de la última clase (ES → PL, primera respuesta del último día que la vio).
+// OBJ = parte que tiene que reconocer (1 = todas); se puede cambiar por alumno en alumnos/alumnos.json
+const OBJ=1, LISTA="lista";
+function progreso(){const ws=clase.palabras,N=ws.length,meta=Math.ceil(OBJ*N),ya=ws.filter(w=>estado(clase,w,"es")==="sabe").length;return {N,meta,ya,ok:ya>=meta}}
 function renderGoal(){
   const g=progreso(),el=$("goal");el.classList.toggle("ok",g.ok);$("wa").hidden=g.ok;
-  const pct=g.ok?100:Math.round(Math.min(1,(Math.min(g.ya,g.meta)/g.meta+Math.min(g.dias,DIAS)/DIAS)/2)*100);
+  const pct=g.ok?100:Math.round(Math.min(1,g.ya/g.meta)*100);
   el.innerHTML=(g.ok?`<b>¡Has alcanzado tu objetivo!</b><span>Envía tu resumen por WhatsApp a tu profe.</span>`
-   :`<b>Objetivo para la clase</b><span>Reconocer ${g.meta} de las ${g.N} palabras nuevas: llevas ${Math.min(g.ya,g.meta)}. Practicar ${DIAS} días (${MINF} fichas al día): llevas ${Math.min(g.dias,DIAS)}. ${hoyN()>=MINF?"Hoy ya cuenta.":"Hoy: "+hoyN()+" de "+MINF+" fichas."}</span>`)
+   :`<b>Objetivo para la clase</b><span>${g.meta>=g.N?`Reconocer las ${g.N} palabras nuevas: llevas ${g.ya} de ${g.N}.`:`Reconocer ${g.meta} de las ${g.N} palabras nuevas: llevas ${Math.min(g.ya,g.meta)}.`}</span>`)
    +`<div class="bar" role="progressbar" aria-label="Progreso del objetivo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div>`
    +(g.ok?`<a class="big wa" href="${waLink()}" target="_blank" rel="noopener">Enviar resumen al profe</a>`:"");
 }
@@ -308,7 +303,7 @@ function summary(){
   const fl=w=>(st({c:clase,w,d:"es"}).fails||0)+(st({c:clase,w,d:"pl"}).fails||0);
   const hard=ws.filter(w=>fl(w)>0).sort((a,b)=>fl(b)-fl(a)).slice(0,5).map(w=>w[0]+" ("+fl(w)+")");
   const ok=progreso().ok;
-  const t="¡Hola! "+(n?"Soy "+n+". ":"")+"Mi resumen de fichas:\nÚltima clase: "+clase.titulo+"\nDías practicando las palabras nuevas: "+dias+" (mínimo "+DIAS+")\nES → PL (la reconoce): "+line(es)+"\nPL → ES (la dice en español): "+line(pl)+"\nMás falladas: "+(hard.length?hard.join(", "):"ninguna")+"\n"+(ok?"✅ ¡"+LISTA[0].toUpperCase()+LISTA.slice(1)+" para la clase!":"⚠️ Aún no: objetivo "+Math.round(OBJ*100)+" % en ES → PL y "+DIAS+" días");
+  const t="¡Hola! "+(n?"Soy "+n+". ":"")+"Mi resumen de fichas:\nÚltima clase: "+clase.titulo+"\nDías practicando las palabras nuevas: "+dias+"\nES → PL (la reconoce): "+line(es)+"\nPL → ES (la dice en español): "+line(pl)+"\nMás falladas: "+(hard.length?hard.join(", "):"ninguna")+"\n"+(ok?"✅ ¡"+LISTA[0].toUpperCase()+LISTA.slice(1)+" para la clase!":"⚠️ Aún no: objetivo reconocer "+Math.ceil(OBJ*N)+" de "+N+" (ES → PL)");
   $("summary").textContent=t;
   $("wa").href=waLink(t);
 }
