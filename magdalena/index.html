@@ -217,8 +217,13 @@ const bothBox=(c,w)=>{const a=st({c,w,d:"es"}).box,b=st({c,w,d:"pl"}).box;return
 const started=c=>c.palabras.some(w=>{const s=store[c.id+"|"+w[0]];return s&&s.box>0});
 const ALL=()=>CLASES.flatMap(items);
 
-function markDay(c){store.days=store.days||[];if(!store.days.includes(today())){store.days.push(today());store.days=store.days.slice(-60)}
-  if(c){store.dc=store.dc||{};const a=store.dc[c.id]=store.dc[c.id]||[];if(!a.includes(today()))a.push(today())}}
+// Un día de práctica cuenta cuando el alumno contesta al menos MINF fichas ese día (kopa, 2026-12-03)
+const MINF=20;
+const hoyN=()=>store.hoy&&store.hoy.d===today()?store.hoy.n:0;
+function markDay(c){const t=today();let h=store.hoy;if(!h||h.d!==t)h=store.hoy={d:t,n:0,c:[]};h.n++;if(c&&!h.c.includes(c.id))h.c.push(c.id);
+  if(h.n<MINF)return;
+  store.days=store.days||[];if(!store.days.includes(t)){store.days.push(t);store.days=store.days.slice(-60)}
+  store.dc=store.dc||{};h.c.forEach(id=>{const a=store.dc[id]=store.dc[id]||[];if(!a.includes(t))a.push(t)})}
 // Días practicando las palabras nuevas (las de la última clase): cuentan desde que llegan, sean de la semana que sean
 function diasNuevas(){const a=store.dc&&store.dc[clase.id];return a?a.length:(clase===CLASES[0]?(store.days||[]).length:0)}
 function weekStart(){const d=new Date();const day=(d.getDay()+6)%7;const mon=new Date(d);mon.setDate(d.getDate()-day);return ymd(mon)}
@@ -263,7 +268,9 @@ function render(){
   summary();renderGoal();
   ["b0","b1","b2"].forEach(id=>$(id).disabled=!(cur&&flipped));
   if(!cur){
-    $("slot").innerHTML=`<div class="done"><h2>¡Hecho por hoy!</h2><p>Has repasado todas las fichas de hoy. ¡Qué guay!<br>${rescuedToday?`<b>Hoy has rescatado ${rescuedToday} ${rescuedToday===1?"palabra":"palabras"} que no veías desde hacía más de una semana.</b><br>`:""}¿Te apetece más? Puedes seguir practicando: las fichas que falles volverán antes.</p><button class="big" id="again">Seguir practicando</button></div>`;
+    const falta=MINF-hoyN();
+    $("slot").innerHTML=falta>0?`<div class="done"><h2>¡Muy bien!</h2><p>Ya no te quedan fichas pendientes. Para que hoy cuente como día de práctica, contesta ${falta} ${falta===1?"ficha":"fichas"} más.</p><button class="big" id="again">Seguir practicando</button></div>`
+    :`<div class="done"><h2>¡Hecho por hoy!</h2><p>Has repasado todas las fichas de hoy. ¡Qué guay!<br>${rescuedToday?`<b>Hoy has rescatado ${rescuedToday} ${rescuedToday===1?"palabra":"palabras"} que no veías desde hacía más de una semana.</b><br>`:""}¿Te apetece más? Puedes seguir practicando: las fichas que falles volverán antes.</p><button class="big" id="again">Seguir practicando</button></div>`;
     $("again").onclick=()=>build(true);
     return;
   }
@@ -287,7 +294,7 @@ function renderGoal(){
   const g=progreso(),el=$("goal");el.classList.toggle("ok",g.ok);$("wa").hidden=g.ok;
   const pct=g.ok?100:Math.round(Math.min(1,(Math.min(g.ya,g.meta)/g.meta+Math.min(g.dias,DIAS)/DIAS)/2)*100);
   el.innerHTML=(g.ok?`<b>¡Has alcanzado tu objetivo!</b><span>Envía tu resumen por WhatsApp a tu profe.</span>`
-   :`<b>Objetivo para la clase</b><span>Reconocer ${g.meta} de las ${g.N} palabras nuevas: llevas ${Math.min(g.ya,g.meta)}. Practicar ${DIAS} días: llevas ${Math.min(g.dias,DIAS)}.</span>`)
+   :`<b>Objetivo para la clase</b><span>Reconocer ${g.meta} de las ${g.N} palabras nuevas: llevas ${Math.min(g.ya,g.meta)}. Practicar ${DIAS} días (${MINF} fichas al día): llevas ${Math.min(g.dias,DIAS)}. ${hoyN()>=MINF?"Hoy ya cuenta.":"Hoy: "+hoyN()+" de "+MINF+" fichas."}</span>`)
    +`<div class="bar" role="progressbar" aria-label="Progreso del objetivo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div>`
    +(g.ok?`<a class="big wa" href="${waLink()}" target="_blank" rel="noopener">Enviar resumen al profe</a>`:"");
 }
