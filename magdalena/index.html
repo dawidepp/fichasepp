@@ -264,7 +264,7 @@ function render(){
   summary();renderGoal();
   ["b0","b1","b2"].forEach(id=>$(id).disabled=!(cur&&flipped));
   if(!cur){
-    $("slot").innerHTML=`<div class="done"><h2>¡Hecho por hoy!</h2><p>Has repasado todas las fichas de hoy. ¡Qué guay!<br>${rescuedToday?`<b>Hoy has rescatado ${rescuedToday} ${rescuedToday===1?"palabra":"palabras"} que no veías desde hacía más de una semana.</b><br>`:""}¿Te apetece más? Puedes seguir practicando: las fichas que falles volverán antes.</p><button class="big" id="again">Seguir practicando</button></div>`;
+    $("slot").innerHTML=`<div class="done"><h2>¡Hecho por hoy!</h2><p>¡Qué guay! ¿Te apetece más?${rescuedToday?`<br><b>Hoy has rescatado ${rescuedToday} ${rescuedToday===1?"palabra":"palabras"} que no veías desde hacía más de una semana.</b>`:""}</p><button class="big" id="again">Seguir practicando</button></div>`;
     $("again").onclick=()=>build(true);
     return;
   }
