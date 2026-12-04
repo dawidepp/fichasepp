@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pl">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -9,99 +9,109 @@
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday: the class's recordings, opened from the 🎧 buttons of the student PDF
-   IDEA the same course booklet: red header band with the gold sun, numbered cards like the PDF exercises
-   PICTURE the three recordings as large player cards, each with its task
+   IDEA the course booklet on one screen: slim red band with the gold sun, the words as a grid of tappable tiles, the three recordings as a row of players
    COLOUR ground warm white / night brown, course red #b04742 leads, gold #dea538 supports, teal #2f7178 for the speed control
-   TYPE Rubik 800 headings + Inter text, Spanish translations small grey italic like the PDF
-   LAYOUT one column of cards under the band on a phone; on a laptop the same column, max 760px, so it reads like the booklet */
-:root{color-scheme:light dark;--bg:light-dark(#fffaf4,#1c1513);--ink:light-dark(#1f2328,#f4ece6);--soft:light-dark(#5d6470,#bfb3aa);--card:light-dark(#ffffff,#2a201d);--line:light-dark(#e8e1d8,#3e322d);--red:light-dark(#b04742,#e9817b);--band:#b04742;--gold:#dea538;--teal:light-dark(#2f7178,#7cc3c9)}
+   TYPE Rubik 800 headings + Inter text; Polish help small grey italic like the PDF
+   LAYOUT everything fits one screen without scrolling: phone = 3-column word grid + 3 compact players; laptop = 6-column grid + 3 players side by side, max 980px */
+:root{color-scheme:light dark;--bg:light-dark(#fffaf4,#1c1513);--ink:light-dark(#1f2328,#f4ece6);--soft:light-dark(#5d6470,#bfb3aa);--card:light-dark(#ffffff,#2a201d);--line:light-dark(#e8e1d8,#3e322d);--red:light-dark(#b04742,#e9817b);--redsoft:light-dark(#fbeceb,#3a2422);--band:#b04742;--gold:#dea538;--teal:light-dark(#2f7178,#7cc3c9)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-.hero{position:relative;overflow:hidden;background:var(--band);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 34px);padding-bottom:30px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.hero::after{content:"";position:absolute;right:-70px;top:-90px;width:190px;height:190px;border-radius:50%;background:var(--gold)}
-.hero>div{position:relative;z-index:1;max-width:760px;margin:0 auto}
-.kicker{font-size:14px;opacity:.9;margin:0}
-h1{font:800 clamp(32px,6vw,46px)/1.05 Rubik,sans-serif;letter-spacing:-.02em;margin:6px 0 8px;max-width:12em}
-.lead{margin:0;max-width:34em}
-.es{display:block;font-size:13.5px;font-style:italic;color:var(--soft);margin-top:2px}
-.hero .es{color:#fbe9e7}
-main{max-width:760px;margin:0 auto;padding-block:22px 40px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));display:grid;gap:16px}
-.rec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px 18px}
-.rec h2{display:flex;align-items:center;gap:10px;font:600 21px/1.2 Rubik,sans-serif;margin:0 0 6px}
-.n{flex:none;width:32px;height:32px;border-radius:50%;background:var(--gold);color:#3a2a06;display:grid;place-items:center;font:800 16px Rubik,sans-serif}
-.rec h2 small{font:500 14px Inter,sans-serif;color:var(--soft)}
-.rec p{margin:0}
-.player{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:center;margin-top:14px}
-.play{width:56px;height:56px;border-radius:50%;border:0;background:var(--red);color:#fff;display:grid;place-items:center;cursor:pointer}
-.play svg{width:24px;height:24px;fill:currentColor}
-.play:focus-visible,.speed button:focus-visible,.bar:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.track{display:grid;gap:6px}
-.bar{position:relative;height:10px;border-radius:5px;background:color-mix(in srgb,var(--red) 16%,var(--card));cursor:pointer}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 Inter,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
+.pad{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.hero{position:relative;overflow:hidden;background:var(--band);color:#fff;padding-top:calc(env(safe-area-inset-top,0px) + 12px);padding-bottom:12px}
+.hero::after{content:"";position:absolute;right:-40px;top:-60px;width:120px;height:120px;border-radius:50%;background:var(--gold)}
+.hero>div{position:relative;z-index:1;max-width:980px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
+.kicker{font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.9;margin:0}
+h1{font:800 clamp(22px,4.4vw,30px)/1.1 Rubik,sans-serif;letter-spacing:-.01em;margin:2px 0 0}
+.speed{display:flex;border-radius:9px;overflow:hidden;background:rgba(255,255,255,.18);padding:3px;gap:3px;margin-right:56px}
+.speed button{border:0;border-radius:7px;background:transparent;color:#fff;font:600 13px Inter,sans-serif;height:30px;padding:0 11px;cursor:pointer}
+.sm{display:none}
+.speed button[aria-pressed=true]{background:#fff;color:var(--band)}
+main{flex:1;width:100%;max-width:980px;margin:0 auto;padding-top:12px;padding-bottom:12px;display:grid;gap:12px;align-content:start}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px 12px}
+.box.on{border-color:var(--red);box-shadow:0 0 0 3px color-mix(in srgb,var(--red) 28%,transparent)}
+h2{display:flex;align-items:center;gap:8px;font:600 17px/1.2 Rubik,sans-serif;margin:0 0 8px}
+.n{flex:none;min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:var(--gold);color:#3a2a06;display:grid;place-items:center;font:800 12px Rubik,sans-serif}
+h2 small{font:400 italic 12px Inter,sans-serif;color:var(--soft)}
+.words{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.wd{position:relative;display:flex;flex-direction:column;justify-content:center;text-align:left;min-height:50px;padding:6px 22px 6px 9px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:600 14px/1.15 Inter,sans-serif;cursor:pointer}
+.wd small{display:block;margin-top:2px;font:italic 400 11.5px/1.15 Inter,sans-serif;color:var(--soft)}
+.wd svg{position:absolute;right:6px;top:7px;width:13px;height:13px;fill:var(--red)}
+.wd:hover{border-color:color-mix(in srgb,var(--red) 50%,var(--line))}
+.wd.on{border-color:var(--red);background:var(--redsoft)}
+.wd.playing{background:var(--red);border-color:var(--red);color:#fff}.wd.playing small{color:#fbe9e7}.wd.playing svg{fill:#fff}
+.recs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.rec{display:grid;grid-template-columns:48px minmax(0,1fr);gap:4px 10px;align-items:center}
+.rec h2{grid-column:1/-1;margin:0 0 4px}
+.play{grid-row:span 2;width:48px;height:48px;border-radius:50%;border:0;background:var(--red);color:#fff;display:grid;place-items:center;cursor:pointer}
+.play svg{width:22px;height:22px;fill:currentColor}
+.bar{position:relative;height:9px;border-radius:5px;background:color-mix(in srgb,var(--red) 16%,var(--card));cursor:pointer;align-self:end}
 .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--red);width:0}
-.meta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px;font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
-.speed{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.speed button{border:0;background:var(--card);color:var(--ink);font:500 14px Inter,sans-serif;height:34px;padding:0 12px;cursor:pointer}
-.speed button[aria-pressed=true]{background:var(--teal);color:#fff}
-.note{font-size:14px;color:var(--soft);margin:4px 0 0}
-.rec{scroll-margin-top:16px}.rec.on{border-color:var(--red);box-shadow:0 0 0 3px color-mix(in srgb,var(--red) 30%,transparent)}
-.words{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
-.words li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:center;padding:6px 8px;border-radius:10px;border:1px solid transparent;scroll-margin-top:16px}
-.words li.on{border-color:var(--red);background:color-mix(in srgb,var(--red) 8%,var(--card))}
-.mini{width:40px;height:40px;border-radius:50%;border:0;background:var(--red);color:#fff;display:grid;place-items:center;cursor:pointer}
-.mini svg{width:18px;height:18px;fill:currentColor}
-.mini:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.w{font-weight:600}.w small{display:block;font-weight:400;color:var(--soft);font-size:14px}
-.vhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+.time{font-size:12.5px;color:var(--soft);font-variant-numeric:tabular-nums;align-self:start}
+button:focus-visible,.bar:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (max-width:820px){.words{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:620px){
+  .lg{display:none}.sm{display:inline}
+  .hero>div{flex-wrap:nowrap}.hero{padding-top:calc(env(safe-area-inset-top,0px) + 9px);padding-bottom:9px}
+  .kicker{font-size:10.5px}h1{font-size:20px}
+  .speed{margin-right:0;flex:none}.speed button{padding:0 9px;font-size:14px}
+  main{padding-top:10px;gap:8px}
+  .speed{background:rgba(0,0,0,.2)}
+  .words{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+  .wd{min-height:44px;padding:5px 18px 5px 7px;font-size:13px}.wd small{font-size:10.5px}.wd svg{right:4px;top:5px;width:11px;height:11px}
+  .recs{gap:6px}
+  .rec{grid-template-columns:1fr;justify-items:center;text-align:center;padding:7px 6px 8px;gap:4px}
+  .rec h2{gap:5px;font-size:13.5px;margin:0}.rec .n{min-width:20px;height:20px;font-size:10.5px;padding:0 5px}
+  .rec h2 small{display:none}
+  .play{grid-row:auto;width:38px;height:38px}.play svg{width:18px;height:18px}
+  .bar{width:100%;align-self:auto}
+  .time{font-size:11px}
+  .box{padding:8px 8px 10px}
+  h2.vh{font-size:16px;margin-bottom:6px}
+}
+@media (max-width:380px){
+  .pad{padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px))}
+  .words{gap:4px}.wd{min-height:40px;padding:4px 16px 4px 6px;font-size:12.5px}.wd small{font-size:10px}
+  .box{padding:7px 6px 8px}h2.vh{margin-bottom:5px}
+}
 </style>
 </head>
 <body>
 
-<header class="hero"><div>
-  <p class="kicker">Español para polacos · Clase 1</p>
-  <h1>Mi primer día en España</h1>
-  <p class="lead">Nagrania z lekcji. Każde możesz puścić tyle razy, ile chcesz, także wolniej.</p>
-  <span class="es">ES: Los audios de la clase. Puedes escucharlos las veces que quieras, también más despacio.</span>
+<header class="hero pad"><div>
+  <div><p class="kicker"><span class="lg">Español para polacos · </span>Clase 1 · Profesor: Kopa</p><h1>Mi primer día en España</h1></div>
+  <div class="speed" role="group" aria-label="Velocidad"><button data-r="1" aria-pressed="true" aria-label="Normal"><span class="lg">Normal</span><span class="sm">1×</span></button><button data-r="0.75" aria-pressed="false" aria-label="Despacio">🐢<span class="lg"> Despacio</span></button></div>
 </div></header>
 
-<main><div id="voc"><section class="rec" id="vocabulario">
-  <div class="vhead"><h2><span class="n">1</span><span>Vocabulario <small>· Słówka</small></span></h2>
-  <div class="speed" role="group" aria-label="Velocidad"><button data-v="1" aria-pressed="true">Normal</button><button data-v="0.75" aria-pressed="false">Wolniej</button></div></div>
-  <p>Dotknij ▶, żeby posłuchać wymowy słowa.</p><span class="es">ES: Toca ▶ para escuchar la pronunciación de la palabra.</span>
-  <ol class="words" id="words"></ol>
-</section>
-</div><div id="list" style="display:grid;gap:16px"></div></main>
-<p class="note" style="text-align:center;padding:0 16px 28px">Profesor: Kopa</p>
+<main class="pad">
+  <section class="box" id="vocabulario">
+    <h2 class="vh"><span class="n">1</span><span>Vocabulario</span></h2>
+    <div class="words" id="words"></div>
+  </section>
+  <div class="recs" id="recs"></div>
+</main>
 
 <script>
 {
 const RECS=[
-  {n:"4",t:"Diálogo: en el bar",sub:"Sekcja 4",id:"dialogo",src:"dialogo-bar.mp3",
-   pl:"Posłuchaj dwa razy: najpierw bez tekstu, a potem śledząc tekst w PDF.",
-   es:"Escúchalo dos veces: primero sin texto y después siguiendo el texto del PDF."},
-  {n:"E4",t:"Una nota de voz de Pablo",sub:"Ćwiczenie 4",id:"pablo",src:"nota-de-voz-pablo.mp3",
-   pl:"Posłuchaj i zanotuj: jak ma na imię, skąd jest, gdzie mieszka i gdzie pracuje.",
-   es:"Escucha y apunta: cómo se llama, de dónde es, dónde vive y dónde trabaja."},
-  {n:"E6",t:"Dictado de una frase",sub:"Ćwiczenie 6",id:"dictado",src:"dictado.mp3",
-   pl:"Posłuchaj i zapisz zdanie w zeszycie.",
-   es:"Escucha y escribe la frase en la libreta."}
+  {n:"4",t:"Diálogo: en el bar",s:"Diálogo",sub:"sección 4",id:"dialogo",src:"dialogo-bar.mp3"},
+  {n:"E4",t:"Nota de voz de Pablo",s:"Pablo",sub:"ejercicio 4",id:"pablo",src:"nota-de-voz-pablo.mp3"},
+  {n:"E6",t:"Dictado",s:"Dictado",sub:"ejercicio 6",id:"dictado",src:"dictado.mp3"}
 ];
+const WORDS=[["hola","cześć"],["buenos días","dzień dobry (rano)"],["¿qué tal?","co słychać?"],["me llamo…","nazywam się…"],["¿cómo te llamas?","jak masz na imię?"],["soy de…","jestem z…"],["vivo en…","mieszkam w…"],["trabajo en…","pracuję w…"],["encantado / encantada","miło mi (m. / ż.)"],["quiero…","chcę…"],["ponme…","poproszę… (w barze)"],["el café con leche","kawa z mlekiem"],["la caña","małe piwo z beczki"],["por favor","proszę"],["gracias","dziękuję"],["perdona","przepraszam (na „ty”)"],["¿cuánto es?","ile to jest? (ile płacę?)"],["la cuenta","rachunek"],["¿algo más?","coś jeszcze?"],["hasta luego","na razie, do zobaczenia"],["¡Qué guay!","Super! Ekstra!"]];
 const PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
 const PAUSE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>';
 const fmt=s=>isFinite(s)?Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0"):"0:00";
-const list=document.getElementById("list");
-list.innerHTML=RECS.map((r,i)=>`<section class="rec" id="${r.id}">
-  <h2><span class="n">${r.n}</span><span>${r.t} <small>· ${r.sub}</small></span></h2>
-  <p>${r.pl}</p><span class="es">ES: ${r.es}</span>
-  <div class="player">
-    <button class="play" id="p${i}" aria-label="Escuchar: ${r.t}">${PLAY}</button>
-    <div class="track">
-      <div class="bar" id="b${i}" role="slider" tabindex="0" aria-label="Posición" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="f${i}"></i></div>
-      <div class="meta"><span id="t${i}">0:00 / 0:00</span>
-        <div class="speed" role="group" aria-label="Velocidad"><button data-i="${i}" data-r="1" aria-pressed="true">Normal</button><button data-i="${i}" data-r="0.75" aria-pressed="false">Wolniej</button></div>
-      </div>
-    </div>
-  </div>
+let rate=1;
+const va=new Audio();let vbtn=null;
+const stopAll=except=>{auds.forEach(o=>{if(o!==except)o.pause()});if(except!==va)va.pause()};
+
+document.getElementById("recs").innerHTML=RECS.map((r,i)=>`<section class="box rec" id="${r.id}">
+  <h2><span class="n">${r.n}</span><span><span class="lg">${r.t}</span><span class="sm">${r.s}</span> <small>· ${r.sub}</small></span></h2>
+  <button class="play" id="p${i}" aria-label="Escuchar: ${r.t}">${PLAY}</button>
+  <div class="bar" id="b${i}" role="slider" tabindex="0" aria-label="Posición" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="f${i}"></i></div>
+  <span class="time" id="t${i}">0:00 / 0:00</span>
 </section>`).join("");
 const auds=RECS.map((r,i)=>{
   const a=new Audio(r.src);a.preload="metadata";
@@ -111,27 +121,28 @@ const auds=RECS.map((r,i)=>{
   a.addEventListener("play",()=>{btn.innerHTML=PAUSE;btn.setAttribute("aria-label","Pausa")});
   const stop=()=>{btn.innerHTML=PLAY;btn.setAttribute("aria-label","Escuchar: "+r.t)};
   a.addEventListener("pause",stop);a.addEventListener("ended",()=>{stop();a.currentTime=0;upd()});
-  btn.onclick=()=>{if(a.paused){auds.forEach(o=>{if(o!==a)o.pause()});if(typeof va!=="undefined")va.pause();a.play().catch(()=>{})}else a.pause()};
+  btn.onclick=()=>{if(a.paused){stopAll(a);a.playbackRate=rate;a.play().catch(()=>{})}else a.pause()};
   const seek=x=>{const R=bar.getBoundingClientRect();if(a.duration)a.currentTime=Math.min(1,Math.max(0,(x-R.left)/R.width))*a.duration};
   bar.onclick=e=>seek(e.clientX);
   bar.onkeydown=e=>{if(!a.duration)return;if(e.key==="ArrowRight")a.currentTime=Math.min(a.duration,a.currentTime+3);if(e.key==="ArrowLeft")a.currentTime=Math.max(0,a.currentTime-3)};
   return a;
 });
-const WORDS=[["hola", "cześć"], ["buenos días", "dzień dobry (rano)"], ["¿qué tal?", "co słychać?"], ["me llamo…", "nazywam się…"], ["¿cómo te llamas?", "jak masz na imię?"], ["soy de…", "jestem z…"], ["vivo en…", "mieszkam w…"], ["trabajo en…", "pracuję w…"], ["encantado / encantada", "miło mi (m. / ż.)"], ["quiero…", "chcę…"], ["ponme…", "poproszę… (w barze)"], ["el café con leche", "kawa z mlekiem"], ["la caña", "małe piwo z beczki"], ["por favor", "proszę"], ["gracias", "dziękuję"], ["perdona", "przepraszam (na „ty”)"], ["¿cuánto es?", "ile to jest? (ile płacę?)"], ["la cuenta", "rachunek"], ["¿algo más?", "coś jeszcze?"], ["hasta luego", "na razie, do zobaczenia"], ["¡Qué guay!", "Super! Ekstra!"]];
-const wl=document.getElementById("words");let vr=1;const va=new Audio();let vbtn=null;
-wl.innerHTML=WORDS.map((w,i)=>{const id="w"+String(i+1).padStart(2,"0");return `<li id="${id}"><button class="mini" data-i="${i}" aria-label="Escuchar: ${w[0]}">${PLAY}</button><span class="w">${w[0]}<small>${w[1]}</small></span></li>`}).join("");
-const vstop=()=>{if(vbtn){vbtn.innerHTML=PLAY;vbtn=null}};
+
+const wl=document.getElementById("words");
+wl.innerHTML=WORDS.map((w,i)=>`<button class="wd" id="w${String(i+1).padStart(2,"0")}" data-i="${i}" aria-label="Escuchar: ${w[0]}">${w[0]}<small lang="pl">${w[1]}</small>${PLAY}</button>`).join("");
+const vstop=()=>{if(vbtn){vbtn.classList.remove("playing");vbtn=null}};
 va.addEventListener("ended",vstop);va.addEventListener("pause",vstop);
-wl.addEventListener("click",e=>{const b=e.target.closest(".mini");if(!b)return;const i=+b.dataset.i;
+wl.addEventListener("click",e=>{const b=e.target.closest(".wd");if(!b)return;
   if(vbtn===b&&!va.paused){va.pause();return}
-  auds.forEach(o=>o.pause());vstop();va.src="palabras/p"+String(i+1).padStart(2,"0")+".mp3";va.playbackRate=vr;vbtn=b;b.innerHTML=PAUSE;va.play().catch(vstop);
-  document.querySelectorAll(".words li").forEach(x=>x.classList.toggle("on",x===b.parentNode))});
-document.querySelector("#vocabulario .speed").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;vr=+b.dataset.v;va.playbackRate=vr;b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b))});
-const marca=()=>{const id=location.hash.slice(1);document.querySelectorAll(".rec,.words li").forEach(x=>x.classList.toggle("on",x.id===id));const el=id&&document.getElementById(id);if(el)el.scrollIntoView({block:"start"})};
+  stopAll(va);vstop();va.src="palabras/p"+String(+b.dataset.i+1).padStart(2,"0")+".mp3";va.playbackRate=rate;vbtn=b;b.classList.add("playing");va.play().catch(vstop);
+  document.querySelectorAll(".wd").forEach(x=>x.classList.toggle("on",x===b))});
+
+document.querySelector(".speed").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;rate=+b.dataset.r;va.playbackRate=rate;auds.forEach(a=>a.playbackRate=rate);b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+
+const marca=()=>{const id=location.hash.slice(1);document.querySelectorAll(".box,.wd").forEach(x=>x.classList.toggle("on",x.id===id))};
 marca();addEventListener("hashchange",marca);
-// si se abre con #wNN o #dialogo/#pablo/#dictado, intenta sonar solo (algunos móviles lo bloquean: entonces basta tocar ▶)
-{const id=location.hash.slice(1),b=/^(w\d\d|dialogo|pablo|dictado)$/.test(id)&&document.querySelector("#"+id+" .mini, #"+id+" .play");if(b)setTimeout(()=>b.click(),300)}
-list.addEventListener("click",e=>{const b=e.target.closest(".speed button");if(!b)return;const i=+b.dataset.i;auds[i].playbackRate=+b.dataset.r;b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+// abierto con #wNN o #dialogo/#pablo/#dictado: intenta sonar solo (algunos móviles lo bloquean: entonces basta tocar)
+{const id=location.hash.slice(1),b=/^(w\d\d|dialogo|pablo|dictado)$/.test(id)&&(document.querySelector("#"+id+".wd")||document.querySelector("#"+id+" .play"));if(b)setTimeout(()=>b.click(),300)}
 }
 </script>
 </body>
