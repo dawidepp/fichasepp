@@ -392,19 +392,29 @@ function copia(){
   const ch=it=>{const s=store[kOf(it)];return B36[(s&&s.box?Math.min(5,s.box):0)*4+lqI(s)]};
   const parts=["F1"].concat(CLASES.map(c=>c.id+":"+c.palabras.map(w=>ch({c,w,d:"es"})+ch({c,w,d:"pl"})).join("")));
   if((store.curS||[]).length)parts.push("k"+store.curS.join(","));
+  const f=[];CLASES.forEach(c=>c.palabras.forEach((w,i)=>{const g=d=>(store[kOf({c,w,d})]||{}).fails||0,n=g("es")+g("pl");if(n)f.push(c.id+"."+i+"."+n)}));
+  if(f.length)parts.push("f"+f.join(","));
+  const dd=Object.keys(store.dc||{}).filter(k=>store.dc[k].length).map(k=>k+"."+store.dc[k].length);
+  if(dd.length)parts.push("d"+dd.join(","));
   return parts.join("_");
 }
 function restaurar(txt){
-  const m=String(txt||"").match(/F1(_[0-9]+:[0-9a-n]*)+(_k[0-9,]*)?/i);if(!m)return false;
-  const IV=[0,1,3,7,14,30], ayer=addDays(-1), nuevo={};let n=0;
+  const m=String(txt||"").match(/F1(_[0-9]+:[0-9a-n]*)+(_[kfd][0-9.,]*)*/i);if(!m)return false;
+  const IV=[0,1,3,7,14,30], ayer=addDays(-1), nuevo={};let n=0, fx=[], dx=[];
   m[0].toLowerCase().split("_").slice(1).forEach(p=>{
     if(p[0]==="k"){nuevo.curS=p.slice(1).split(",").filter(x=>x!=="").map(Number);return}
+    if(p[0]==="f"){fx=p.slice(1).split(",");return}
+    if(p[0]==="d"){dx=p.slice(1).split(",");return}
     const [id,cs]=p.split(":"),c=CLASES.find(x=>String(x.id)===id);if(!c)return;
     c.palabras.forEach((w,i)=>["es","pl"].forEach((d,j)=>{const v=B36.indexOf(cs[2*i+j]);if(v<=0)return;
       const box=Math.floor(v/4),lq=v%4,s={box,iv:IV[box],ef:EF0,due:addDays(Math.floor(IV[box]/2))};
       if(lq)s.lq=lq-1;if(box||lq)s.last=ayer;if(d==="es"&&(lq===3||box>=2||B36.indexOf(cs[2*i+1])>0))s.okd=ayer;
       nuevo[kOf({c,w,d})]=s;n++}))});
   if(!n&&!nuevo.curS)return false;
+  fx.forEach(x=>{const [id,i,k]=x.split(".").map(Number),c=CLASES.find(y=>y.id===id),w=c&&c.palabras[i];if(!w||!k)return;
+    const s=nuevo[kOf({c,w,d:"es"})]||nuevo[kOf({c,w,d:"pl"})];if(s)s.fails=k});
+  dx.forEach(x=>{const [id,k]=x.split(".").map(Number);if(!CLASES.some(y=>y.id===id)||!k)return;
+    nuevo.dc=nuevo.dc||{};nuevo.dc[id]=Array.from({length:Math.min(k,60)},(_,j)=>"r"+(j+1))});
   ["name","unl"].forEach(k=>{if(store[k]!==undefined)nuevo[k]=store[k]});
   store=nuevo;save();return true;
 }
