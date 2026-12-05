@@ -87,3 +87,6 @@ Si algún día se publica, se puede añadir una línea «Fuentes» al final del 
 - ChefBusiness: en cocina profesional también «¡Oído, chef!» / «¡Oído!» = recibido, entendido.
 - Explicación PL en el PDF (nuestra): kelner woła zamówienie, a kuchnia odpowiada „¡Oído cocina!”, czyli: kuchnia usłyszała, przyjęte! Na co dzień żartobliwie = „jasne, zrozumiane”.
 - Uso coloquial (kopa quiere el matiz de «disciplina con ironía»): Magikitos: pasó al habla cotidiana «con tono de guasa y eficacia», origen en bares de España (etiquetas solo España). SpanishDict: el sentido coloquial «gotcha / will do» está marcado como regionalismo de España. No encontramos fuentes de uso en América ni de la comparación militar, así que el PDF dice solo «W Hiszpanii» y «jak w kuchni u szefa». Ejemplo nuestro: – Saca la basura, porfa. – ¡Oído cocina!
+
+### Ejercicio 4 pasa a dictado del profe (2026-12-05, kopa)
+- kopa descarta el audio de la comanda: el profe dicta 2 frases nuestras, cada una dos veces: «– Ponme un café con leche, por favor. – ¡Oído cocina!» y «– Paga tú la cuenta, porfa. – ¡Oído cocina!» (la segunda reutiliza el ejemplo de la tabla de gramática del ejercicio 1). Sin 🎧 ni audio en la página de audios. Fuentes del uso: las de arriba (DiccET, WordReference, Magikitos, SpanishDict).
