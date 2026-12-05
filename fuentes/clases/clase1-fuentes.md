@@ -10,6 +10,11 @@ Si algún día se publica, se puede añadir una línea «Fuentes» al final del 
 - Słownik języka polskiego PWN, sjp.pwn.pl: cześć, dzień dobry, na razie, wybaczyć,
   przeprosić, rachunek, zachwycony, fajny, biała kawa, prosić.
 
+## Palabras extra del diálogo (punto 4)
+- DLE: poner 1 (colocar); marchar 1.b (ir a un lugar) y 2.b (funcionar), «¡marchando!» de bar no figura; porfa (coloq. por favor); andar: ¡anda! interj. admiración o sorpresa; barrio 1.a.
+- PWN: postawić 1, podać 3 («postawić na stole jedzenie, napoje»), dzielnica 1, okolica 1.
+- WSJP PAN: «już się robi» (pot., gotowość natychmiastowego spełnienia prośby); proszę 8 (pot., zaskoczenie).
+
 ## «Cómo suena el español» (ideas de fondo, redactado por nosotros)
 - Sobański, artículo en LingVaria (2015) sobre errores de pronunciación de polacos en español.
 - Szałek, trabajo de la UAM Poznań (2018) sobre la pronunciación del español por polacos.
