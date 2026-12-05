@@ -86,3 +86,4 @@ Si algún día se publica, se puede añadir una línea «Fuentes» al final del 
 - Magikitos (Castellanario): quien recibe la orden la confirma; ha pasado al habla cotidiana con tono de broma.
 - ChefBusiness: en cocina profesional también «¡Oído, chef!» / «¡Oído!» = recibido, entendido.
 - Explicación PL en el PDF (nuestra): kelner woła zamówienie, a kuchnia odpowiada „¡Oído cocina!”, czyli: kuchnia usłyszała, przyjęte! Na co dzień żartobliwie = „jasne, zrozumiane”.
+- Uso coloquial (kopa quiere el matiz de «disciplina con ironía»): Magikitos: pasó al habla cotidiana «con tono de guasa y eficacia», origen en bares de España (etiquetas solo España). SpanishDict: el sentido coloquial «gotcha / will do» está marcado como regionalismo de España. No encontramos fuentes de uso en América ni de la comparación militar, así que el PDF dice solo «W Hiszpanii» y «jak w kuchni u szefa». Ejemplo nuestro: – Saca la basura, porfa. – ¡Oído cocina!
