@@ -104,3 +104,8 @@ Todas de Wikimedia Commons, con licencia libre; el crédito va al pie del recuad
 - Descartada: «Atardecer en el Templo de Debod (HDR)» (CC BY 2.0): kopa la vio artificial (procesado HDR).
 - `cana-tapa-granada.jpg`: «Cerveza y pulpo seco motrileño», Arkangel (Granada), CC BY-SA 2.0; solo reducida de tamaño. https://commons.wikimedia.org/wiki/File:Cerveza_y_pulpo_seco_motrile%C3%B1o.jpg
 - Descartada: «DNI-ID card.jpg» (CC0), porque es el DNI de una persona real.
+
+## La pizarra del bar (2026-12-05, página 3)
+
+- Foto `img/clase1/pizarra-bar-avila.jpg`: «Pinchos bar El Rastro» (Ávila), Xemenendura, Wikimedia Commons, CC BY-SA 3.0, recortada. https://commons.wikimedia.org/wiki/File:Pinchos_bar_El_Rastro.jpg
+- Fórmulas para pedir (idea de kopa) y su registro, contrastado en: inhispania.com/es/pedir-algo-en-espanol/, devourtours.com/blog/how-to-order-drink-madrid/, notesinspanish.com. «¿Me pones…?» y «Ponme…» son lo habitual en bares de España; «Quiero…» es correcto pero seco sin «por favor»; «Me gustaría…» es muy cortés y algo formal; «Para mí…» al pedir en grupo.
