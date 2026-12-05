@@ -25,6 +25,7 @@ table{border-collapse:separate;border-spacing:0;width:100%;margin:8px 0;font-siz
 tr{break-inside:avoid;page-break-inside:avoid}
 th,td{padding:4px 7px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
 tr:last-child td{border-bottom:none}
+td:first-child{white-space:nowrap}
 th{background:var(--red);color:#fff}
 tr:nth-child(even) td{background:#faf8f5}
 """
