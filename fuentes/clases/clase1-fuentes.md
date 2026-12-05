@@ -73,3 +73,8 @@ Si algún día se publica, se puede añadir una línea «Fuentes» al final del 
 
 - RAE, DPD «sobrevivir»: normalmente intransitivo, con «a» (sobrevivir a un infarto); transitivo con complemento de cosa solo en el español de América. Por eso: «Sobrevives a tu primer día en España».
 - PL: «przetrwać» = 'przeżyć coś trudnego'; «zestaw do przetrwania» (kopa), también en el ejercicio 3. «Imagina:» + minúscula tras los dos puntos.
+
+## «Cómo suena el español»: c (+ e, i) y z en una fila (2026-12-05, kopa)
+
+- DLE «c» (acep. 1a): ante e, i representa el fonema fricativo interdental sordo en áreas no seseantes, y /s/ en áreas de seseo.
+- DLE «z» (acep. 1a): representa el mismo fonema fricativo interdental sordo en territorios no seseantes, y en áreas seseantes el mismo que la s.
