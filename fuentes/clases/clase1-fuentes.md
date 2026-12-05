@@ -23,6 +23,12 @@ Si algún día se publica, se puede añadir una línea «Fuentes» al final del 
 - Título de las preguntas: «¿Lo has pillado?» (pillar = entender no figura en el DLE; sí coger 9.a); kumać pot. «rozumieć» (PWN).
 
 ## Recuadro «Szyk zdania po hiszpańsku» (ejercicio 1)
+- Versión 2 (2026-12-05, tabla con fórmulas y frases nuevas), basada sobre todo en fuentes españolas:
+  - RAE/ASALE, Nueva gramática básica (en línea, rae.es/gramática-básica): 10.4.1 proclíticos y enclíticos (antepuestos al verbo conjugado, «No se lo digas»; pospuestos y unidos al imperativo afirmativo); 19.4 sujetos tácitos; 24.3.2 clases de interrogativas (totales de sí o no / parciales con interrogativo; tendencia a posponer el sujeto: «¿Triunfó María?»); 24.7.1 la negación.
+  - RAE/ASALE, Nueva gramática de la lengua española (en línea, rae.es/gramática): 42.9c el sujeto de las interrogativas parciales va tras el verbo («¿Dónde está Gabriel?», no «*¿Dónde Gabriel está?»); 42.9b grupos preposicionales interrogativos («¿Con quién hablabas?»); 42.8a apéndices confirmativos (¿no?, ¿verdad?); 42.3 imperativo con pronombres enclíticos.
+  - Plan Curricular del Instituto Cervantes, Gramática A1-A2: 7.3 y 8.8 interrogativos en posición inicial seguidos de verbo («¿Dónde vives?»); 9 imperativo con enclíticos; 13.2 orden neutro SVO; 13.3 enunciativas afirmativas y negativas, interrogativas totales y parciales.
+  - Los errores marcados con ✗ son ejemplos propios (contraste con el polaco «nazywam się» y el inglés «Where are you from?»), en la línea de los ejemplos con asterisco de la RAE.
+- Versión 1 (fuentes anteriores):
 - Plan Curricular del Instituto Cervantes, Gramática A1-A2: ausencia de sujeto como norma general («Estudio español»; contraste «Yo soy Clara, ¿y tú?»); interrogativos en posición inicial; interrogativas totales «¿Te llamas Ana?»; proclisis/enclisis (lo escribo / escríbelo).
 - RAE, DPD «signos de interrogación y exclamación» (sin introductores ni orden especial; apéndices ¿no?) y «pronombres personales átonos» (antepuestos al verbo conjugado; pospuestos al imperativo).
 - PWN: czy I «partykuła rozpoczynająca zdanie pytajne».
