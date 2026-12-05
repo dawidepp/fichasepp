@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#fffaf2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b1412" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Fichas">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Fichas de español para polacos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a study tool used on the phone, 15 minutes a day
+   IDEA a stack of printed vocabulary cards from a Spanish stationery shop, red and saffron like the flag
+   PICTURE the current card, large and centred, flipping to show Polish, pronunciation and example
+   COLOUR ground warm white #fffaf2 / night #1b1412, ink near black, Spanish red #c8102e leads, saffron #f1bf00 supports, green #1f8a4c marks "lo sabía"
+   TYPE Rubik 800 display + Inter text
+   LAYOUT phone: header, week dots, card, three answer buttons at the bottom; laptop: card centred with the word grid beside it */
+:root{color-scheme:light dark;--bg:light-dark(#fffaf2,#1b1412);--ink:light-dark(#1d1512,#f6eee6);--soft:light-dark(#6b5d55,#bfb1a7);--card:light-dark(#ffffff,#2a201d);--line:light-dark(#eadfd2,#3d302b);--red:light-dark(#c8102e,#ff5a6e);--sun:#f1bf00;--ok:light-dark(#1f8a4c,#4cc985);--mid:light-dark(#b7791f,#f0b55a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+.app{min-height:100%;display:grid;grid-template-rows:auto 1fr auto;gap:14px;padding-block:calc(14px + env(safe-area-inset-top,0px)) calc(14px + env(safe-area-inset-bottom,0px));padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1100px;margin:0 auto}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;width:100%;max-width:640px;margin-inline:auto}
+h1{font:800 clamp(19px,3.7vw,25px)/1.15 Rubik,sans-serif;letter-spacing:-.01em;margin:0}
+h1 span{color:var(--red);font-size:clamp(26px,5vw,34px);letter-spacing:-.02em}
+.goal{display:grid;gap:4px;margin:0 0 12px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-size:14px;color:var(--soft)}
+.goal b{color:var(--ink);font-weight:600}
+.goal .bar{height:8px;border-radius:4px;background:color-mix(in srgb,var(--sun) 22%,var(--card));overflow:hidden;margin-top:4px}
+.goal .bar i{display:block;height:100%;background:var(--sun);border-radius:4px}
+.goal.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--card))}
+.goal.ok b{color:var(--ok);font-size:16px}
+.goal.ok .bar{background:color-mix(in srgb,var(--ok) 22%,var(--card))}
+.goal.ok .bar i{background:var(--ok)}
+.goal .big{margin-top:8px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+select,.seg button{height:40px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:0 12px;font-size:15px}
+.seg{display:flex;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.seg button{border:0;border-radius:0;background:var(--card)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.main{display:grid;gap:18px;align-content:start;width:100%;max-width:640px;margin-inline:auto}
+.stats{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--soft);font-size:14px}
+.stats .week{flex-basis:100%}
+.nums{flex-basis:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.nums>span{display:grid;gap:1px;padding:7px 10px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:12.5px}
+.nums b{font:700 17px/1.2 Rubik,sans-serif}
+.stats b{color:var(--ink);font-variant-numeric:tabular-nums}
+.week{display:flex;gap:6px;align-items:center}
+.week i{width:14px;height:14px;border-radius:50%;border:2px solid var(--red);display:block}
+.week i.on{background:var(--red)}
+.stage{perspective:1400px;min-height:330px}
+.card{position:relative;width:100%;min-height:330px;transform-style:preserve-3d;transition:transform .45s ease;cursor:pointer}
+.card.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:12px;overflow:hidden}
+.face::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:linear-gradient(var(--red) 0 33%,var(--sun) 33% 67%,var(--red) 67%)}
+.back{transform:rotateY(180deg)}
+.word{font:800 clamp(34px,9vw,54px)/1.05 Rubik,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.pl{font:700 clamp(24px,6vw,34px)/1.15 Rubik,sans-serif;color:var(--red)}
+.wym{font-size:17px;color:var(--soft)}
+.wym b{color:var(--ink);font-weight:600}
+.ej{font-size:18px;font-style:italic;max-width:30em}
+.hint{font-size:13px;color:var(--soft)}
+.tag{font-size:13px;color:var(--soft);position:absolute;top:24px;left:22px}
+.say{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--bg);font-size:15px;font-weight:500}
+.say svg{width:20px;height:20px;fill:var(--red)}
+.answers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.answers button{min-height:56px;border-radius:14px;border:0;font-weight:600;font-size:15px;padding:6px 8px;line-height:1.2}
+.answers button:disabled{opacity:.35;cursor:default}
+.a0{background:color-mix(in srgb,var(--red) 16%,var(--card));color:var(--red)}
+.a1{background:color-mix(in srgb,var(--mid) 18%,var(--card));color:var(--mid)}
+.a2{background:var(--ok);color:#fff}
+.done{min-height:330px;border-radius:22px;border:2px dashed var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:22px}
+.done h2{font:800 30px/1.1 Rubik,sans-serif;margin:0}
+.curio{border-style:solid;border-color:var(--sun);gap:10px}
+.curio .ctag{font-weight:700;font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:var(--soft)}
+.curio h3{font:800 22px/1.2 Rubik,sans-serif;margin:0}
+.curio p{margin:0;max-width:34em;line-height:1.5}
+.curio .es{font-size:13px;font-style:italic;color:var(--soft)}
+.big{height:48px;padding:0 20px;border-radius:12px;border:0;background:var(--red);color:#fff;font-weight:600}
+aside{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+aside h3{font:700 17px/1.2 Rubik,sans-serif;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:6px}
+.tile{font-size:13px;padding:8px 6px;border-radius:8px;text-align:center;border:1px solid var(--line);overflow-wrap:anywhere;line-height:1.2;background:var(--bg)}
+.tile[data-b="2"]{background:color-mix(in srgb,var(--sun) 25%,var(--card))}
+.tile[data-b="3"]{background:color-mix(in srgb,var(--sun) 55%,var(--card))}
+.tile[data-b="4"]{background:color-mix(in srgb,var(--ok) 35%,var(--card))}
+.tile[data-b="5"]{background:var(--ok);color:#fff;border-color:var(--ok)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--soft);margin-top:10px}
+.list{display:grid;gap:8px}
+.item{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.item .say{width:44px;padding:0;justify-content:center}
+.item b{font:700 18px/1.2 Rubik,sans-serif}
+.item small{display:block;color:var(--soft);font-size:14px}
+.note{font-size:13px;color:var(--soft)}
+.send{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);display:grid;gap:8px}
+.send input{height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font:16px Inter,sans-serif;background:var(--bg);color:var(--ink)}
+.send pre{margin:0;white-space:pre-wrap;font:13px/1.45 Inter,sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px}
+.dlg{margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.dlg audio{width:100%;margin-top:4px}
+.dlg .note{margin:10px 0 2px}
+.wa{display:flex;align-items:center;justify-content:center;text-decoration:none;background:#1f8a4c}
+.wa[hidden]{display:none}
+.toProfe{margin-top:22px;background:transparent;color:var(--ok);border:1.5px solid var(--ok)}
+.done input{height:48px;width:min(260px,100%);border:1.5px solid var(--line);border-radius:12px;padding:0 14px;font:16px Inter,sans-serif;background:var(--bg);color:var(--ink);text-align:center}
+.done .es{font-size:13px;font-style:italic;color:var(--soft)}
+.clave{margin-top:14px;text-align:center;display:grid;gap:10px;justify-items:center}
+.clave[hidden],.clave [hidden]{display:none}
+.linkish{background:none;border:0;color:var(--soft);text-decoration:underline;font:14px Inter,sans-serif;padding:6px;cursor:pointer}
+.clave input{height:44px;width:min(260px,100%);border:1.5px solid var(--line);border-radius:12px;padding:0 14px;font:16px Inter,sans-serif;background:var(--bg);color:var(--ink);text-align:center}
+.clave p{margin:0;font-size:14px}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>Fichas de <span>español</span> para&nbsp;polacos</h1>
+  </header>
+
+  <div class="main">
+    <section id="study">
+      <div class="stats" style="margin-bottom:12px">
+        <div class="nums">
+          <span>Nuevas<b id="nNew">0</b></span>
+          <span>Aprendiendo<b><span id="nLearn">0</span> / <span class="nTot">0</span></b></span>
+          <span>Dominadas<b><span id="known">0</span> / <span class="nTot">0</span></b></span>
+        </div>
+      </div>
+      <div class="goal" id="goal" aria-live="polite"></div>
+      <div id="slot"></div>
+      <div class="answers" style="margin-top:14px">
+        <button class="a0" id="b0" disabled>No lo sabía</button>
+        <button class="a1" id="b1" disabled>Más o menos</button>
+        <button class="a2" id="b2" disabled>¡Lo sabía!</button>
+      </div>
+      <pre id="summary" hidden></pre>
+      <a class="big wa toProfe" id="wa" href="#" target="_blank" rel="noopener">Enviar resumen al profe</a>
+      <div class="clave" id="recu" hidden>
+        <button class="linkish" id="recuBtn">¿Ya usabas la app en otro móvil? Recuperar progreso</button>
+        <input id="recuIn" placeholder="Pega aquí el código de copia" autocomplete="off" autocapitalize="off" spellcheck="false" hidden>
+        <button class="big" id="recuOk" hidden>Recuperar</button>
+        <p id="recuMsg" aria-live="polite"></p>
+      </div>
+      <div class="clave" id="clave" hidden>
+        <button class="linkish" id="claveBtn">¿Tienes una clave nueva?</button>
+        <input id="claveIn" placeholder="Escribe la clave" autocomplete="off" autocapitalize="off" hidden>
+        <button class="big" id="claveOk" hidden>Desbloquear</button>
+        <p id="claveMsg" aria-live="polite"></p>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+{
+const CLASES=[{id:1,titulo:"Clase 1 · Mi primer día en España",audios:[],audioPalabras:"c1/p",audioEjemplos:"c1/e",palabras:[
+["hola","cześć","ola","¡Hola! ¿Qué tal?"],
+["buenos días","dzień dobry (do obiadu, ok. 14:00)","buenos dias","Buenos días, un café, por favor."],
+["¿qué tal?","jak tam? (co słychać?)","ke tal","Hola, Javi, ¿qué tal?"],
+["me llamo…","nazywam się…","me jamo","Me llamo Javi."],
+["¿cómo te llamas?","jak się nazywasz? (jak masz na imię?)","komo te jamas","Hola, ¿cómo te llamas?"],
+["soy de…","jestem z…","soj de","Soy de Polonia."],
+["vivo en…","mieszkam w…","bibo en","Vivo en Madrid."],
+["trabajo en…","pracuję w…","trabaho en","Trabajo en una empresa."],
+["encantado / encantada","miło mi (zachwycony / zachwycona)","enkantado / enkantada","Me llamo Lucía. –Encantada."],
+["quiero…","chcę…","kiero","Quiero un café."],
+["ponme…","postaw mi… (w barze: poproszę…)","ponme","Ponme una caña, porfa."],
+["el café con leche","kawa z mlekiem","el kafe kon letʃe","Un café con leche, por favor."],
+["la caña","małe piwo z beczki","la kania","Dos cañas, por favor."],
+["por favor","proszę","por fawor","Un agua, por favor."],
+["gracias","dziękuję","grathias","Muchas gracias."],
+["perdona","wybacz (przepraszam, na „ty”)","perdona","Perdona, ¿cuánto es?"],
+["¿cuánto es?","ile to jest? (ile płacę?)","kuanto es","¿Cuánto es? –Dos euros."],
+["la cuenta","rachunek","la kuenta","La cuenta, por favor."],
+["¿algo más?","coś więcej? (coś jeszcze?)","algo mas","¿Algo más? –No, gracias."],
+["hasta luego","do zobaczenia (na razie)","asta luego","¡Hasta luego, Lucía!"],
+["¡Qué guay!","Ale fajnie!","ke guaj","–Vivo en Madrid. –¡Qué guay!"]
+]}];
+// Repaso espaciado adaptado a cada palabra (idea del algoritmo SM-2 de SuperMemo, simplificado):
+// "¡Lo sabía!": la ficha vuelve cada vez más tarde (1 día, 3 días y después el intervalo x facilidad, hasta 3 meses).
+// "Más o menos": vuelve mañana y esa palabra pasa a crecer más despacio.
+// "No lo sabía": vuelve hoy mismo, unas fichas después, y otra vez en la próxima sesión; también crece más despacio.
+const MAXD=90, EF0=2.5, EFMIN=1.3, EFMAX=2.8;
+const boxOf=iv=>iv<=0?0:iv<=1?1:iv<=3?2:iv<=7?3:iv<=14?4:5;
+const daysSince=d=>d?Math.round((new Date(today())-new Date(d))/864e5):0;
+const KEY="fichas-es-v1-krzysztof";
+let store={};
+try{store=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){store={}}
+if(!store.name)store.name="Krzysztof";
+function save(){try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}}
+const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const today=()=>ymd(new Date());
+const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return ymd(d)};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+
+// Modo general (kopa, 2026-12-03): un enlace para todos los alumnos. La app pide el nombre la primera vez;
+// la clase 1 está abierta y cada clase siguiente se desbloquea con su clave (CLAVES = {id de clase: "clave"}), que el profe da en clase.
+const GENERAL=false, CLAVES={};
+const TODAS=CLASES.slice();
+const norm=t=>String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"");
+if(GENERAL){
+  // progreso de una app personal anterior en este mismo navegador: se aprovecha
+  if(!Object.keys(store).length){try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k!==KEY&&k.indexOf("fichas-es-v1-")===0){store=JSON.parse(localStorage.getItem(k))||{};save();break}}}catch(e){}}
+  const abierta=c=>c===TODAS[0]||(store.unl||[]).includes(c.id);
+  for(let i=CLASES.length-1;i>=0;i--)if(!abierta(CLASES[i]))CLASES.splice(i,1);
+}
+// Sin bloques por clase: todas las palabras en un solo recorrido; "clase" = la última, para el objetivo y el resumen
+const clase=CLASES[CLASES.length-1];
+let queue=[], cur=null, flipped=false, extra=false, rescuedToday=0;
+
+let voice=null;
+function pickVoice(){
+  try{const vs=speechSynthesis.getVoices();voice=vs.find(v=>v.lang==="es-ES")||vs.find(v=>/^es/i.test(v.lang))||null;
+}catch(e){}
+}
+let rec=null;
+function recFor(t,c){const n=i=>String(i+1).padStart(2,"0")+".mp3";let i=c.palabras.findIndex(w=>w[0]===t);if(i>=0&&c.audioPalabras)return c.audioPalabras+n(i);i=c.palabras.findIndex(w=>w[3]===t);if(i>=0&&c.audioEjemplos)return c.audioEjemplos+n(i);return null}
+function speak(t,c){
+  const f=recFor(t,c||clase);
+  if(f){try{speechSynthesis.cancel()}catch(e){}if(rec)rec.pause();rec=new Audio(f);rec.play().catch(()=>{rec=null;tts(t)});return}
+  tts(t);
+}
+function tts(t){
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/…/g,""));u.lang="es-ES";if(voice)u.voice=voice;u.rate=.85;speechSynthesis.speak(u)}catch(e){}
+}
+try{speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+pickVoice();
+
+// Cada ficha = {c: clase, w: palabra, d: "es" (ES → PL) o "pl" (PL → ES)}; cada dirección lleva su propio progreso
+const items=c=>c.palabras.flatMap(w=>[{c,w,d:"es"},{c,w,d:"pl"}]);
+const kOf=it=>it.c.id+"|"+it.w[0]+(it.d==="pl"?"|pl":"");
+const twin=(it,d)=>({c:it.c,w:it.w,d});
+const st=it=>{const k=kOf(it);const s=store[k]||(store[k]={box:0,due:""});
+  if(s.iv===undefined){s.iv=[0,1,1,2,4,7][s.box]||0;s.ef=EF0}
+  return s};
+const seen=it=>!!store[kOf(it)]&&store[kOf(it)].box>0;
+// PL → ES se abre el día después de acertar la palabra en ES → PL
+const unlocked=it=>{if(it.d!=="pl")return true;const e=store[kOf(twin(it,"es"))];return !!e&&(e.okd?e.okd<today():e.box>=2)};
+const isDue=it=>{if(!unlocked(it))return false;const s=st(it);return s.box===0||s.due<=today()};
+const bothBox=(c,w)=>{const a=st({c,w,d:"es"}).box,b=st({c,w,d:"pl"}).box;return a>=4&&b>=4?Math.min(a,b):(a||b)?Math.min(3,Math.max(1,a,b)):0};
+const started=c=>c.palabras.some(w=>{const s=store[c.id+"|"+w[0]];return s&&s.box>0});
+const ALL=()=>CLASES.flatMap(items);
+
+// Días con al menos una respuesta: solo es información para el profe en el resumen (ya no es parte del objetivo)
+function markDay(c){store.days=store.days||[];if(!store.days.includes(today())){store.days.push(today());store.days=store.days.slice(-60)}
+  if(c){store.dc=store.dc||{};const a=store.dc[c.id]=store.dc[c.id]||[];if(!a.includes(today()))a.push(today())}}
+// Días practicando las palabras nuevas (las de la última clase): cuentan desde que llegan, sean de la semana que sean
+function diasNuevas(){const a=store.dc&&store.dc[clase.id];return a?a.length:(clase===CLASES[0]?(store.days||[]).length:0)}
+function weekStart(){const d=new Date();const day=(d.getDay()+6)%7;const mon=new Date(d);mon.setDate(d.getDate()-day);return ymd(mon)}
+function rescWeek(){const m=weekStart();return (store.rescued||[]).filter(x=>x>=m).length}
+
+
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function build(all){
+  extra=!!all;
+  if(all){queue=shuffle(ALL().filter(unlocked))}
+  else{
+    const due=ALL().filter(isDue);
+    // primero lo que toca repasar; luego las nuevas, de las clases más antiguas a la última
+    queue=shuffle(due.filter(seen)).concat(CLASES.flatMap(c=>shuffle(due.filter(it=>it.c===c&&!seen(it)))));
+  }
+  next();
+}
+function next(){cur=queue.shift()||null;flipped=false;render()}
+
+function answer(q){
+  if(!cur)return;
+  const s=st(cur), wasDue=s.box===0||s.due<=today(), gap=daysSince(s.last);
+  if(q===2&&gap>=7){store.rescued=(store.rescued||[]).concat(today()).slice(-200);rescuedToday++}
+  if(s.last!==today())s.lq=q;
+  s.last=today();
+  if(q===2&&cur.d==="es"&&!s.okd)s.okd=today();
+  if(q===0){s.fails=(s.fails||0)+1;s.iv=0;s.ef=Math.max(EFMIN,s.ef-.2);s.box=1;s.due=today();queue.splice(Math.min(3,queue.length),0,cur)}
+  else if(!extra||wasDue){
+    if(q===1){s.iv=1;s.ef=Math.max(EFMIN,s.ef-.15)}
+    else{s.iv=s.iv<1?1:s.iv<3?3:Math.min(MAXD,Math.round(s.iv*s.ef));s.ef=Math.min(EFMAX,s.ef+.05)}
+    s.box=boxOf(s.iv);s.due=addDays(s.iv);
+  }
+  markDay(cur.c);const sorpresa=extraHit();save();$("recu").hidden=true;if(sorpresa)showCurio();else next();
+}
+
+function render(){
+  const bx=CLASES.flatMap(c=>c.palabras.map(w=>bothBox(c,w)));
+  document.querySelectorAll(".nTot").forEach(x=>x.textContent=bx.length);
+  $("nNew").textContent=bx.filter(b=>b===0).length;
+  $("nLearn").textContent=bx.filter(b=>b>=1&&b<=3).length;
+  $("known").textContent=bx.filter(b=>b>=4).length;
+  summary();renderGoal();
+  ["b0","b1","b2"].forEach(id=>$(id).disabled=!(cur&&flipped));
+  if(!cur){
+    $("slot").innerHTML=`<div class="done"><h2>¡Hecho por hoy!</h2><p>¡Qué guay! ¿Te apetece más?${rescuedToday?`<br><b>Hoy has rescatado ${rescuedToday} ${rescuedToday===1?"palabra":"palabras"} que no veías desde hacía más de una semana.</b>`:""}</p><button class="big" id="again">Seguir practicando</button></div>`;
+    $("again").onclick=()=>build(true);
+    return;
+  }
+  const [es,pl,wym,ej]=cur.w;
+  const g=daysSince(st(cur).last);
+  const otra=g>=7?`<div class="hint" style="color:var(--mid);font-weight:600">🔁 Repaso · no la ves desde hace ${g} días</div>`:"";
+  const front=cur.d==="es"
+    ?`<div class="word">${esc(es)}</div><button class="say" data-say="${esc(es)}">${ICON}Escuchar</button><div class="hint">¿Qué significa? Toca para ver.</div>${otra}`
+    :`<div class="word">${esc(pl)}</div><div class="hint">¿Cómo se dice en español? Toca para ver.</div>${otra}`;
+  const back=`<div class="word" style="font-size:clamp(28px,7vw,42px)">${esc(es)}</div><div class="pl">${esc(pl)}</div><div class="wym">Wymowa: <b>${esc(wym)}</b></div><button class="say" data-say="${esc(es)}">${ICON}Palabra</button><div class="ej">${esc(ej)}</div><button class="say" data-say="${esc(ej)}">${ICON}Ejemplo</button>`;
+  $("slot").innerHTML=`<div class="stage"><div class="card${flipped?" flip":""}" id="card" data-d="${cur.d}" role="button" tabindex="0" aria-label="Dar la vuelta"><div class="face">${front}</div><div class="face back">${back}</div></div></div>`;
+  const card=$("card"), cc=cur.c;
+  card.onclick=e=>{const b=e.target.closest("[data-say]");if(b){e.stopPropagation();speak(b.dataset.say,cc);return}flipped=!flipped;card.classList.toggle("flip",flipped);["b0","b1","b2"].forEach(id=>$(id).disabled=!flipped);if(flipped&&cc&&cur.d==="pl")speak(es,cc)};
+  card.onkeydown=e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();card.click()}};
+}
+
+// Objetivo para la clase (kopa, 2026-12-03): reconocer las palabras de la última clase (ES → PL, primera respuesta del último día que la vio).
+// OBJ = parte que tiene que reconocer (1 = todas); se puede cambiar por alumno en alumnos/alumnos.json
+const OBJ=1, LISTA="listo";
+// Curiosidades = premio sorpresa (kopa, 2026-12-03): una al día como máximo, cuando sigue practicando después de «¡Hecho por hoy!» y contesta CURN fichas más.
+// Al azar y sin repetirse hasta que hayan salido todas. {t: título, pl: texto en polaco, es: traducción}
+const CURIOS=[
+{"t": "Hymn bez słów.", "pl": "Hymn Hiszpanii, Marcha Real, nie ma oficjalnego tekstu. To jeden z zaledwie kilku takich hymnów na świecie. Były próby dopisania słów, na przykład piosenkarki Marty Sánchez, ale żadna wersja nie stała się oficjalna.", "es": "Un himno sin letra. El himno de España, la Marcha Real, no tiene letra oficial. Es uno de los pocos himnos del mundo sin letra. Ha habido intentos de ponerle letra, por ejemplo de la cantante Marta Sánchez, pero ninguno es oficial."},
+{"t": "Myszka zamiast wróżki.", "pl": "W Hiszpanii mleczne zęby zabiera myszka, Ratoncito Pérez, i zostawia pod poduszką prezent albo monetę. Jej historię napisał w 1894 roku Luis Coloma dla ośmioletniego króla Alfonsa XIII, któremu właśnie wypadł ząb.", "es": "Un ratón en vez de un hada. En España, los dientes de leche se los lleva un ratón, el Ratoncito Pérez, que deja un regalo o una moneda debajo de la almohada. Su historia la escribió Luis Coloma en 1894 para el rey Alfonso XIII, que tenía ocho años y acababa de perder un diente."},
+{"t": "Najstarsza restauracja świata.", "pl": "Według Księgi Rekordów Guinnessa najstarsza restauracja na świecie to Botín w Madrycie, otwarta w 1725 roku. Działa do dziś, a jej specjalnością jest pieczone prosię (cochinillo).", "es": "El restaurante más antiguo del mundo. Según el Libro Guinness de los Récords, el restaurante más antiguo del mundo es Botín, en Madrid, abierto en 1725. Sigue abierto hoy y su especialidad es el cochinillo asado."},
+{"t": "Prima aprilis w grudniu.", "pl": "W Hiszpanii dzień żartów to nie 1 kwietnia, tylko 28 grudnia: Día de los Santos Inocentes. Tego dnia robi się psikusy, czyli inocentadas, a media potrafią podać zmyśloną wiadomość.", "es": "Las bromas, en diciembre. En España el día de las bromas no es el 1 de abril, sino el 28 de diciembre: el Día de los Santos Inocentes. Ese día se gastan bromas, las inocentadas, y los medios a veces dan alguna noticia falsa."},
+{"t": "Prezenty od Trzech Króli.", "pl": "W Hiszpanii dzieci tradycyjnie dostają prezenty 6 stycznia od Trzech Króli (los Reyes Magos). Wieczorem 5 stycznia ulicami miast przechodzą parady (cabalgatas), a 6 stycznia je się roscón de Reyes: ciasto z ukrytą figurką i ziarnem bobu. Kto trafi na bób, płaci za ciasto.", "es": "Los regalos los traen los Reyes Magos. En España los niños reciben tradicionalmente los regalos el 6 de enero, de los Reyes Magos. La tarde del 5 de enero hay cabalgatas por las calles, y el 6 se come roscón de Reyes, con una figurita y un haba escondidas. A quien le toca el haba, paga el roscón."},
+{"t": "Loteria śpiewana przez dzieci.", "pl": "22 grudnia Hiszpania żyje świąteczną loterią (Lotería de Navidad), której główna wygrana nazywa się El Gordo, czyli „Gruby”. Numery i wygrane śpiewają na żywo dzieci z madryckiej szkoły San Ildefonso. Ten zwyczaj trwa od 1771 roku.", "es": "Una lotería cantada por niños. El 22 de diciembre España vive la Lotería de Navidad, cuyo primer premio se llama El Gordo. Los números y los premios los cantan en directo niños del colegio de San Ildefonso de Madrid, una costumbre que viene de 1771."},
+{"t": "Na zdrowie po hiszpańsku.", "pl": "Kiedy ktoś w Hiszpanii kichnie, mówi się „¡Jesús!” albo „¡Salud!”, czyli „zdrowie!”.", "es": "«Salud» al estornudar. Cuando alguien estornuda en España, se dice «¡Jesús!» o «¡Salud!»."},
+{"t": "„Godzinę mniej na Kanarach”.", "pl": "Na Wyspach Kanaryjskich jest godzina wcześniej niż w reszcie Hiszpanii. Dlatego w hiszpańskim radiu, kiedy podaje się godzinę, często słychać: „una hora menos en Canarias”. Ta różnica obowiązuje oficjalnie od 1922 roku.", "es": "«Una hora menos en Canarias». En las islas Canarias es una hora menos que en el resto de España. Por eso en la radio española, cuando dicen la hora, se oye a menudo «una hora menos en Canarias». Esta diferencia es oficial desde 1922."},
+{"t": "Dyplom za 100 km.", "pl": "Kto przejdzie pieszo co najmniej 100 km Drogi św. Jakuba (Camino de Santiago) albo przejedzie rowerem co najmniej 200 km, dostaje w Santiago de Compostela dyplom pielgrzyma: Compostelę. Po drodze trzeba zbierać pieczątki w paszporcie pielgrzyma (credencial).", "es": "Un diploma por 100 km. Quien hace a pie al menos 100 km del Camino de Santiago, o al menos 200 km en bicicleta, recibe en Santiago de Compostela el diploma del peregrino: la Compostela. Por el camino hay que ir sellando la credencial del peregrino."}
+];
+const CURN=20; let curioNow=null;
+function extraHit(){if(!extra||!CURIOS.length)return false;const t=today();if(!store.ex||store.ex.d!==t)store.ex={d:t,n:0};store.ex.n++;
+  if(store.ex.n<CURN||store.curD===t)return false;
+  const all=CURIOS.map((_,i)=>i);store.curS=(store.curS||[]).filter(i=>i<CURIOS.length);let pool=all.filter(i=>!store.curS.includes(i));if(!pool.length){store.curS=[];pool=all}
+  const i=pool[Math.floor(Math.random()*pool.length)];store.curS.push(i);store.curD=t;curioNow=CURIOS[i];return true}
+function showCurio(){cur=null;flipped=false;render();const c=curioNow;
+  $("slot").innerHTML=`<div class="done curio"><div class="ctag">🎁 Ciekawostka</div><h3>${c.t}</h3><p>${c.pl}</p><p class="es">ES: ${c.es}</p><button class="big" id="seguir">Seguir</button></div>`;
+  $("seguir").onclick=()=>next()}
+function progreso(){const ws=clase.palabras,N=ws.length,meta=Math.ceil(OBJ*N),ya=ws.filter(w=>estado(clase,w,"es")==="sabe").length;return {N,meta,ya,ok:ya>=meta}}
+function renderGoal(){
+  const g=progreso(),el=$("goal");el.classList.toggle("ok",g.ok);$("wa").hidden=g.ok;
+  const pct=g.ok?100:Math.round(Math.min(1,g.ya/g.meta)*100);
+  el.innerHTML=(g.ok?`<b>¡Has alcanzado tu objetivo!</b><span>Envía tu resumen por WhatsApp a tu profe.</span>`
+   :`<b>Objetivo para la clase</b><span>${g.meta>=g.N?`Reconocer las ${g.N} palabras nuevas: llevas ${g.ya} de ${g.N}.`:`Reconocer ${g.meta} de las ${g.N} palabras nuevas: llevas ${Math.min(g.ya,g.meta)}.`}</span>`)
+   +`<div class="bar" role="progressbar" aria-label="Progreso del objetivo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div>`
+   +(g.ok?`<a class="big wa" href="${waLink()}" target="_blank" rel="noopener">Enviar resumen al profe</a>`:"");
+}
+function estado(c,w,d){const k=kOf({c,w,d}),s=store[k];if(!s||(!s.box&&s.lq===undefined))return "sin";const ok=s.lq!==undefined?s.lq===2:s.box>=2;return ok?"sabe":"cuesta"}
+const waLink=t=>"https://wa.me/?text="+encodeURIComponent(t||$("summary").textContent);
+function summary(){
+  const ws=clase.palabras, n=(store.name||"").trim(), N=ws.length;
+  const cuenta=d=>{const e=ws.map(w=>estado(clase,w,d));return {sabe:e.filter(x=>x==="sabe").length,cuesta:e.filter(x=>x==="cuesta").length,sin:e.filter(x=>x==="sin").length}};
+  const es=cuenta("es"), pl=cuenta("pl"), dias=diasNuevas();
+  const line=x=>"la sabe "+x.sabe+" de "+N+" · le cuestan "+x.cuesta+" · sin ver "+x.sin;
+  const fl=w=>(st({c:clase,w,d:"es"}).fails||0)+(st({c:clase,w,d:"pl"}).fails||0);
+  const hard=ws.filter(w=>fl(w)>0).sort((a,b)=>fl(b)-fl(a)).slice(0,5).map(w=>w[0]+" ("+fl(w)+")");
+  const ok=progreso().ok;
+  const t="¡Hola! "+(n?"Soy "+n+". ":"")+"Mi resumen de fichas:\nÚltima clase: "+clase.titulo+"\nDías practicando las palabras nuevas: "+dias+"\nES → PL (la reconoce): "+line(es)+"\nPL → ES (la dice en español): "+line(pl)+"\nMás falladas: "+(hard.length?hard.join(", "):"ninguna")+"\n"+(ok?"✅ ¡"+LISTA[0].toUpperCase()+LISTA.slice(1)+" para la clase!":"⚠️ Aún no: objetivo reconocer "+Math.ceil(OBJ*N)+" de "+N+" (ES → PL)")+"\n🔑 Copia: "+copia();
+  $("summary").textContent=t;
+  $("wa").href=waLink(t);
+}
+if($("alumno")){$("alumno").value=store.name||"";$("alumno").oninput=e=>{store.name=e.target.value.slice(0,40);save();summary();renderGoal()}}
+
+[0,1,2].forEach(i=>$("b"+i).onclick=()=>answer(i));
+function pedirNombre(){
+  $("wa").hidden=true;
+  $("slot").innerHTML=`<div class="done"><h2>¡Hola!</h2><p>¿Cómo te llamas?<br><span class="es">Jak masz na imię?</span></p><input id="nombreIn" autocomplete="given-name" maxlength="40" placeholder="Tu nombre"><button class="big" id="nombreOk">Empezar</button></div>`;
+  const go=()=>{const v=$("nombreIn").value.trim();if(!v){$("nombreIn").focus();return}store.name=v.slice(0,40);save();build(false)};
+  $("nombreOk").onclick=go;$("nombreIn").onkeydown=e=>{if(e.key==="Enter")go()};
+}
+function initClave(){
+  const cerradas=()=>TODAS.filter(c=>!CLASES.includes(c)&&CLAVES[c.id]);
+  if(!GENERAL||!cerradas().length)return;
+  $("clave").hidden=false;
+  $("claveBtn").onclick=()=>{$("claveIn").hidden=false;$("claveOk").hidden=false;$("claveBtn").hidden=true;$("claveIn").focus()};
+  const probar=()=>{const v=norm($("claveIn").value);if(!v)return;
+    const c=cerradas().find(c=>norm(CLAVES[c.id])===v);
+    if(!c){$("claveMsg").textContent="Esa clave no es correcta.";return}
+    store.unl=Array.from(new Set((store.unl||[]).concat(TODAS.filter(x=>x.id<=c.id).map(x=>x.id))));save();
+    $("claveMsg").textContent="¡"+c.titulo.split(" · ")[0]+" desbloqueada! Ya tienes sus palabras.";setTimeout(()=>location.reload(),1200)};
+  $("claveOk").onclick=probar;$("claveIn").onkeydown=e=>{if(e.key==="Enter")probar()};
+}
+// Copia de seguridad del progreso (kopa, 2026-12-03): va al final del resumen de WhatsApp.
+// Formato F1_<clase>:<2 letras por palabra (ES y PL)>_..._k<curiosidades vistas>. Cada letra = nivel (0-5) y última respuesta del día.
+const B36="0123456789abcdefghijklmn";
+function copia(){
+  const lqI=s=>!s||s.lq===undefined?0:s.lq+1;
+  const ch=it=>{const s=store[kOf(it)];return B36[(s&&s.box?Math.min(5,s.box):0)*4+lqI(s)]};
+  const parts=["F1"].concat(CLASES.map(c=>c.id+":"+c.palabras.map(w=>ch({c,w,d:"es"})+ch({c,w,d:"pl"})).join("")));
+  if((store.curS||[]).length)parts.push("k"+store.curS.join(","));
+  const f=[];CLASES.forEach(c=>c.palabras.forEach((w,i)=>{const g=d=>(store[kOf({c,w,d})]||{}).fails||0,n=g("es")+g("pl");if(n)f.push(c.id+"."+i+"."+n)}));
+  if(f.length)parts.push("f"+f.join(","));
+  const dd=Object.keys(store.dc||{}).filter(k=>store.dc[k].length).map(k=>k+"."+store.dc[k].length);
+  if(dd.length)parts.push("d"+dd.join(","));
+  return parts.join("_");
+}
+function restaurar(txt){
+  const m=String(txt||"").match(/F1(_[0-9]+:[0-9a-n]*)+(_[kfd][0-9.,]*)*/i);if(!m)return false;
+  const IV=[0,1,3,7,14,30], ayer=addDays(-1), nuevo={};let n=0, fx=[], dx=[];
+  m[0].toLowerCase().split("_").slice(1).forEach(p=>{
+    if(p[0]==="k"){nuevo.curS=p.slice(1).split(",").filter(x=>x!=="").map(Number);return}
+    if(p[0]==="f"){fx=p.slice(1).split(",");return}
+    if(p[0]==="d"){dx=p.slice(1).split(",");return}
+    const [id,cs]=p.split(":"),c=CLASES.find(x=>String(x.id)===id);if(!c)return;
+    c.palabras.forEach((w,i)=>["es","pl"].forEach((d,j)=>{const v=B36.indexOf(cs[2*i+j]);if(v<=0)return;
+      const box=Math.floor(v/4),lq=v%4,s={box,iv:IV[box],ef:EF0,due:addDays(Math.floor(IV[box]/2))};
+      if(lq)s.lq=lq-1;if(box||lq)s.last=ayer;if(d==="es"&&(lq===3||box>=2||B36.indexOf(cs[2*i+1])>0))s.okd=ayer;
+      nuevo[kOf({c,w,d})]=s;n++}))});
+  if(!n&&!nuevo.curS)return false;
+  fx.forEach(x=>{const [id,i,k]=x.split(".").map(Number),c=CLASES.find(y=>y.id===id),w=c&&c.palabras[i];if(!w||!k)return;
+    const s=nuevo[kOf({c,w,d:"es"})]||nuevo[kOf({c,w,d:"pl"})];if(s)s.fails=k});
+  dx.forEach(x=>{const [id,k]=x.split(".").map(Number);if(!CLASES.some(y=>y.id===id)||!k)return;
+    nuevo.dc=nuevo.dc||{};nuevo.dc[id]=Array.from({length:Math.min(k,60)},(_,j)=>"r"+(j+1))});
+  ["name","unl"].forEach(k=>{if(store[k]!==undefined)nuevo[k]=store[k]});
+  store=nuevo;save();return true;
+}
+function initRecu(){
+  const vacia=!Object.keys(store).some(k=>k.indexOf("|")>0&&store[k]&&(store[k].box>0||store[k].lq!==undefined));
+  if(!vacia)return;
+  $("recu").hidden=false;
+  $("recuBtn").onclick=()=>{$("recuIn").hidden=false;$("recuOk").hidden=false;$("recuBtn").hidden=true;$("recuIn").focus()};
+  const ir=()=>{if(restaurar($("recuIn").value)){$("recuMsg").textContent="¡Progreso recuperado!";setTimeout(()=>location.reload(),1200)}else $("recuMsg").textContent="No encuentro un código de copia válido."};
+  $("recuOk").onclick=ir;$("recuIn").onkeydown=e=>{if(e.key==="Enter")ir()};
+}
+initRecu();
+initClave();
+if(GENERAL&&!store.name){render();pedirNombre()}else build(false);
+}
+</script>
+
+<script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
+</body>
+</html>
