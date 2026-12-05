@@ -115,3 +115,7 @@ Todas de Wikimedia Commons, con licencia libre; el crédito va al pie del recuad
 
 - Dibujo propio en HTML/CSS (marco de historia genérico, sin logos), texto «¡El café con leche en Madrid es muy guay! ☕».
 - Foto `img/clase1/cafe-con-leche.jpg`: «Café con leche», Mario Sánchez, Wikimedia Commons, CC BY-SA 2.0, recortada. https://commons.wikimedia.org/wiki/File:Caf%C3%A9_con_leche.jpg
+
+## «Lo que oirás en el bar» (2026-12-05, página 6, idea de kopa)
+
+Frases habituales del camarero en España (texto propio): Ahora mismo te atiendo · ¿Cuántos sois? · ¿Para tomar aquí o para llevar? · ¿Caña o tercio? · ¡Que aproveche! · ¿Te cobro ya?. Contrastadas en thelocal.es (cómo pedir cerveza en España: caña / tercio), notesinspanish.com y mosalingua.com (pedir en un bar en España). Descartadas por espacio: ¿Con hielo?, Aquí tienes, ¿Lo de siempre?
