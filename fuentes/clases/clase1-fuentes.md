@@ -68,3 +68,8 @@ Si algún día se publica, se puede añadir una línea «Fuentes» al final del 
 ## Espacios para escribir (2026-12-05, kopa)
 
 - El cuaderno es opcional: el PDF lleva líneas en los ejercicios de escritura y una sección final «Mis apuntes». Sin fuente externa (decisión de diseño de kopa).
+
+## Descripción de «Vocabulario» (2026-12-05, texto de kopa)
+
+- RAE, DPD «sobrevivir»: normalmente intransitivo, con «a» (sobrevivir a un infarto); transitivo con complemento de cosa solo en el español de América. Por eso: «Sobrevives a tu primer día en España».
+- PL: «przetrwać» = 'przeżyć coś trudnego'; «zestaw przetrwania», igual que en el ejercicio 3.
