@@ -15,6 +15,11 @@ Si algún día se publica, se puede añadir una línea «Fuentes» al final del 
 - PWN: postawić 1, podać 3 («postawić na stole jedzenie, napoje»), dzielnica 1, okolica 1.
 - WSJP PAN: «już się robi» (pot., gotowość natychmiastowego spełnienia prośby); proszę 8 (pot., zaskoczenie).
 
+## Ejercicio 1 «¡Sobran las palabras!»
+- DLE: sobrar 2 (estar de más; «Sobran las explicaciones»); colarse 3.a coloq.; pintar 3 coloq. («aquí no pinto nada»). La frase hecha «sobran las palabras» no figura como tal en el DLE.
+- PWN: zbędny («taki, bez którego można się obejść»); wkraść się 2 («pojawić się gdzieś niepostrzeżenie lub niepotrzebnie»).
+- Título de las preguntas: «¿Lo has pillado?» (pillar = entender no figura en el DLE; sí coger 9.a); kumać pot. «rozumieć» (PWN).
+
 ## «Cómo suena el español» (ideas de fondo, redactado por nosotros)
 - Sobański, artículo en LingVaria (2015) sobre errores de pronunciación de polacos en español.
 - Szałek, trabajo de la UAM Poznań (2018) sobre la pronunciación del español por polacos.
