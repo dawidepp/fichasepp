@@ -57,3 +57,14 @@ Si algún día se publica, se puede añadir una línea «Fuentes» al final del 
 ## Ejercicio 3 «No puedo vivir sin…» (idea de Kopa, 2026-12-05)
 - RAE, DPD «sobrevivir» (2.ª ed.): el sustantivo supervivencia es mucho más frecuente que sobrevivencia, minoritaria en América y muy rara en España; es incorrecta «superviviencia».
 - DLE: «supervivencia» (acción y efecto de sobrevivir); «sobrevivencia» solo remite a sinónimos; «kit» (del inglés; conjunto de productos para un fin).
+
+## Ejercicio 4 «¡Oído, cocina!» (título del dictado, 2026-12-05)
+
+- DLE, «oír» (acep. 1 «percibir con el oído los sonidos»): base del participio «oído». La fórmula «¡oído, cocina!» no figura en el DLE (s. v. «oído» solo «¡oído a la caja!» / «¡oído al parche!»).
+- SpanishDict, «oído, cocina»: fórmula de hostelería para confirmar un pedido («heard», «coming right up»); en España también coloquial = «entendido».
+- Toast (glosario de hostelería) y Escoffier (jerga de cocina): «Heard» = confirmación de que se ha recibido una orden en cocina, el mismo uso.
+- Traducción PL (nuestra): dosł. „usłyszane, kuchnio!” (używa się jak: przyjęte!).
+
+## Espacios para escribir (2026-12-05, kopa)
+
+- El cuaderno es opcional: el PDF lleva líneas en los ejercicios de escritura y una sección final «Mis apuntes». Sin fuente externa (decisión de diseño de kopa).
