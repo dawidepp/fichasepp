@@ -16,6 +16,13 @@ Si algún día se publica, se puede añadir una línea «Fuentes» al final del 
 - Berlitz Polska, artículo divulgativo (una letra, un sonido).
 - Radio Kraków, artículo divulgativo (patrocinado; solo apoyo).
 
+## «El inglés, tu as en la manga» (punto 3)
+- «as en la manga»: no figura en el DLE (sí «sacarse de la manga algo» y «traer en la manga algo»).
+  Polaco «as w rękawie»: WSJP PAN («silny, dotąd ukrywany, argument lub atut»). Apoyo: SpanishDict, News in Slow Spanish.
+- Colorín Colorado (WETA), «Using cognates»: 30–40 % de palabras inglesas con pariente español; falsos amigos.
+- Lubiner y Hiebert (2014), TextProject: 10 000–15 000 cognados; st-/sp-/sc- → est-/esp-/esc-; -ción, -dad.
+- The Local Spain (2025), falsos amigos: constipado, carpeta, éxito.
+
 ## Audio
 - Grabaciones hechas por Kopa en ElevenLabs a partir de guiones propios.
   Antes de publicar: comprobar que el plan de ElevenLabs permite uso comercial.
