@@ -110,3 +110,8 @@ Todas de Wikimedia Commons, con licencia libre; el crédito va al pie del recuad
 - Foto `img/clase1/pizarra-tapas.jpg`: «Tapas!», Glen Scarborough, Wikimedia Commons, CC BY-SA 2.0, recortada (pizarra con precios, más grande, como pidió kopa). https://commons.wikimedia.org/wiki/File:Tapas!_(5956817933).jpg
 - Descartada antes: «Pinchos bar El Rastro» (Ávila), sin precios y pequeña.
 - Fórmulas para pedir (idea de kopa) y su registro, contrastado en: inhispania.com/es/pedir-algo-en-espanol/, devourtours.com/blog/how-to-order-drink-madrid/, notesinspanish.com. «¿Me pones…?» y «Ponme…» son lo habitual en bares de España; «Quiero…» es correcto pero seco sin «por favor»; «Me gustaría…» es muy cortés y algo formal; «Para mí…» al pedir en grupo.
+
+## Historia de Instagram del ejercicio 2 (2026-12-05, idea de kopa)
+
+- Dibujo propio en HTML/CSS (marco de historia genérico, sin logos), texto «¡El café con leche en Madrid es muy guay! ☕».
+- Foto `img/clase1/cafe-con-leche.jpg`: «Café con leche», Mario Sánchez, Wikimedia Commons, CC BY-SA 2.0, recortada. https://commons.wikimedia.org/wiki/File:Caf%C3%A9_con_leche.jpg
