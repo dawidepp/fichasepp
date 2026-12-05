@@ -53,3 +53,7 @@ Si algún día se publica, se puede añadir una línea «Fuentes» al final del 
 ## Audio
 - Grabaciones hechas por Kopa en ElevenLabs a partir de guiones propios.
   Antes de publicar: comprobar que el plan de ElevenLabs permite uso comercial.
+
+## Ejercicio 3 «No puedo vivir sin…» (idea de Kopa, 2026-12-05)
+- RAE, DPD «sobrevivir» (2.ª ed.): el sustantivo supervivencia es mucho más frecuente que sobrevivencia, minoritaria en América y muy rara en España; es incorrecta «superviviencia».
+- DLE: «supervivencia» (acción y efecto de sobrevivir); «sobrevivencia» solo remite a sinónimos; «kit» (del inglés; conjunto de productos para un fin).
