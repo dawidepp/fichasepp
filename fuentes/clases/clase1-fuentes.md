@@ -63,7 +63,7 @@ Si algún día se publica, se puede añadir una línea «Fuentes» al final del 
 - DLE, «oír» (acep. 1 «percibir con el oído los sonidos»): base del participio «oído». La fórmula «¡oído, cocina!» no figura en el DLE (s. v. «oído» solo «¡oído a la caja!» / «¡oído al parche!»).
 - SpanishDict, «oído, cocina»: fórmula de hostelería para confirmar un pedido («heard», «coming right up»); en España también coloquial = «entendido».
 - Toast (glosario de hostelería) y Escoffier (jerga de cocina): «Heard» = confirmación de que se ha recibido una orden en cocina, el mismo uso.
-- Traducción PL (nuestra): dosł. „usłyszane, kuchnio!” (używa się jak: przyjęte!).
+- Traducción PL (nuestra): dosł. „usłyszane, kuchnio!” (używa się jak: przyjęte!). PWN «usłyszeć» 1 «odebrać uchem jakiś dźwięk»; PWN «przyjąć» 1 «stać się odbiorcą jakiejś rzeczy, informacji, wypowiedzi». «kuchnio» en vocativo porque la coma del español marca vocativo.
 
 ## Espacios para escribir (2026-12-05, kopa)
 
