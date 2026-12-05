@@ -107,5 +107,6 @@ Todas de Wikimedia Commons, con licencia libre; el crédito va al pie del recuad
 
 ## La pizarra del bar (2026-12-05, página 3)
 
-- Foto `img/clase1/pizarra-bar-avila.jpg`: «Pinchos bar El Rastro» (Ávila), Xemenendura, Wikimedia Commons, CC BY-SA 3.0, recortada. https://commons.wikimedia.org/wiki/File:Pinchos_bar_El_Rastro.jpg
+- Foto `img/clase1/pizarra-tapas.jpg`: «Tapas!», Glen Scarborough, Wikimedia Commons, CC BY-SA 2.0, recortada (pizarra con precios, más grande, como pidió kopa). https://commons.wikimedia.org/wiki/File:Tapas!_(5956817933).jpg
+- Descartada antes: «Pinchos bar El Rastro» (Ávila), sin precios y pequeña.
 - Fórmulas para pedir (idea de kopa) y su registro, contrastado en: inhispania.com/es/pedir-algo-en-espanol/, devourtours.com/blog/how-to-order-drink-madrid/, notesinspanish.com. «¿Me pones…?» y «Ponme…» son lo habitual en bares de España; «Quiero…» es correcto pero seco sin «por favor»; «Me gustaría…» es muy cortés y algo formal; «Para mí…» al pedir en grupo.
