@@ -90,3 +90,4 @@ Si algún día se publica, se puede añadir una línea «Fuentes» al final del 
 
 ### Ejercicio 4 pasa a dictado del profe (2026-12-05, kopa)
 - kopa descarta el audio de la comanda: el profe dicta 2 frases nuestras, cada una dos veces: «– Ponme un café con leche, por favor. – ¡Oído cocina!» y «– Paga tú la cuenta, porfa. – ¡Oído cocina!» (la segunda reutiliza el ejemplo de la tabla de gramática del ejercicio 1). Sin 🎧 ni audio en la página de audios. Fuentes del uso: las de arriba (DiccET, WordReference, Magikitos, SpanishDict).
+- Frases definitivas (escritas por kopa, 2026-12-05): «– Hola, ponme dos cañas, porfa. – ¡Oído cocina!» y «– Hoy pagas tú, ¿vale? – ¡Oído cocina!». Sustituyen a las 2 frases anteriores.
