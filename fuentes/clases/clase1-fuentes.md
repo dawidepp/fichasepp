@@ -94,3 +94,12 @@ Si algún día se publica, se puede añadir una línea «Fuentes» al final del 
 - 2026-12-05 (kopa): el ejercicio 4 pasa a oral. El alumno lee 5 frases y el profe contesta «¡Oído cocina!»; luego al revés, jugando con el tono (serio, neutro, irónico). Frases: las 2 de kopa + 3 nuestras: «Dos cafés con leche para la mesa tres» (uso original de cocina), «Mañana a las ocho en el bar de Javi, ¿vale?» (= entendido) y «Esta noche cocinas tú, ¿eh?» (irónico). Usos según DiccET, WordReference y Magikitos (ver arriba).
 - 2026-12-05 (kopa): en el ejercicio 4, la traducción polaca de «¡Oído cocina!» es solo «czyli: już się robi!» (sustituye a «kuchnia usłyszała, przyjęte!»).
 - 2026-12-05 (kopa): frase 1 del ejercicio 4 cambiada por «Hoy aquí mando yo, ¿eh?» (pl «Dziś to ja tu rządzę, co?»), más irónica.
+
+## Fotos de «¿Lo sabías?» (2026-12-05)
+
+Todas de Wikimedia Commons, con licencia libre; el crédito va al pie del recuadro en el PDF. Ficheros en `img/clase1/`.
+
+- `dni-muestra.jpg`: «Spanish ID card (front side).webp», Gobierno de España, dominio público (DNI de muestra, titular ficticio «Carmen Española Española»). https://commons.wikimedia.org/wiki/File:Spanish_ID_card_(front_side).webp
+- `debod-junio.jpg`: «Atardecer en el Templo de Debod (HDR)», Manolo Gómez (Flickr), CC BY 2.0; recortada (borde quitado). La fecha y hora (7 de junio de 2008, 22:25) salen de los metadatos de la foto. https://commons.wikimedia.org/wiki/File:Atardecer_en_el_Templo_de_Debod_(HDR)_(2558868323).jpg
+- `cana-tapa-granada.jpg`: «Cerveza y pulpo seco motrileño», Arkangel (Granada), CC BY-SA 2.0; solo reducida de tamaño. https://commons.wikimedia.org/wiki/File:Cerveza_y_pulpo_seco_motrile%C3%B1o.jpg
+- Descartada: «DNI-ID card.jpg» (CC0), porque es el DNI de una persona real.
