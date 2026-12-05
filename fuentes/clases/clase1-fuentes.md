@@ -58,7 +58,7 @@ Si algún día se publica, se puede añadir una línea «Fuentes» al final del 
 - RAE, DPD «sobrevivir» (2.ª ed.): el sustantivo supervivencia es mucho más frecuente que sobrevivencia, minoritaria en América y muy rara en España; es incorrecta «superviviencia».
 - DLE: «supervivencia» (acción y efecto de sobrevivir); «sobrevivencia» solo remite a sinónimos; «kit» (del inglés; conjunto de productos para un fin).
 
-## Ejercicio 4 «¡Oído, cocina!» (título del dictado, 2026-12-05)
+## Ejercicio 4 «¡Oído cocina!» (título del dictado, 2026-12-05)
 
 - DLE, «oír» (acep. 1 «percibir con el oído los sonidos»): base del participio «oído». La fórmula «¡oído, cocina!» no figura en el DLE (s. v. «oído» solo «¡oído a la caja!» / «¡oído al parche!»).
 - SpanishDict, «oído, cocina»: fórmula de hostelería para confirmar un pedido («heard», «coming right up»); en España también coloquial = «entendido».
@@ -78,3 +78,11 @@ Si algún día se publica, se puede añadir una línea «Fuentes» al final del 
 
 - DLE «c» (acep. 1a): ante e, i representa el fonema fricativo interdental sordo en áreas no seseantes, y /s/ en áreas de seseo.
 - DLE «z» (acep. 1a): representa el mismo fonema fricativo interdental sordo en territorios no seseantes, y en áreas seseantes el mismo que la s.
+
+### Ampliación «¡Oído cocina!» (2026-12-05, kopa pidió explicar el matiz en polaco)
+
+- DiccET, «oído cocina» (diccet.com, 2020): la cocina confirma que ha recibido la comanda; se escribe sin coma porque equivale a «oído en la cocina», no es vocativo. Hoy se usa en general = «lo he oído / entendido». → Título cambiado de «¡Oído, cocina!» a «¡Oído cocina!» y traducción a dosł. „usłyszane w kuchni!”.
+- Foro WordReference «oído cocina»: el camarero canta la comanda y la cocina contesta como acuse de recibo; fuera de los bares se usa en broma = «lo he entendido». Variante «¡Oído, barra!».
+- Magikitos (Castellanario): quien recibe la orden la confirma; ha pasado al habla cotidiana con tono de broma.
+- ChefBusiness: en cocina profesional también «¡Oído, chef!» / «¡Oído!» = recibido, entendido.
+- Explicación PL en el PDF (nuestra): kelner woła zamówienie, a kuchnia odpowiada „¡Oído cocina!”, czyli: kuchnia usłyszała, przyjęte! Na co dzień żartobliwie = „jasne, zrozumiane”.
