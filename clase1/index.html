@@ -12,7 +12,7 @@
    IDEA the course booklet on one screen: slim red band with the gold sun, the words as a grid of tappable tiles, the three recordings as a row of players
    COLOUR ground warm white / night brown, course red #b04742 leads, gold #dea538 supports, teal #2f7178 for the speed control
    TYPE Rubik 800 headings + Inter text; Polish help small grey italic like the PDF
-   LAYOUT everything fits one screen without scrolling: phone = 3-column word grid + 3 compact players; laptop = 6-column grid + 3 players side by side, max 980px */
+   LAYOUT everything fits one screen without scrolling: phone = 3-column word grid + 2 compact players; laptop = 6-column grid + 2 players side by side, max 980px */
 :root{color-scheme:light dark;--bg:light-dark(#fffaf4,#1c1513);--ink:light-dark(#1f2328,#f4ece6);--soft:light-dark(#5d6470,#bfb3aa);--card:light-dark(#ffffff,#2a201d);--line:light-dark(#e8e1d8,#3e322d);--red:light-dark(#b04742,#e9817b);--redsoft:light-dark(#fbeceb,#3a2422);--band:#b04742;--gold:#dea538;--teal:light-dark(#2f7178,#7cc3c9)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -41,7 +41,7 @@ h2 small{font:400 italic 12px Inter,sans-serif;color:var(--soft)}
 .wd:hover{border-color:color-mix(in srgb,var(--red) 50%,var(--line))}
 .wd.on{border-color:var(--red);background:var(--redsoft)}
 .wd.playing{background:var(--red);border-color:var(--red);color:#fff}.wd.playing small{color:#fbe9e7}.wd.playing svg{fill:#fff}
-.recs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.recs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .rec{display:grid;grid-template-columns:48px minmax(0,1fr);gap:4px 10px;align-items:center}
 .rec h2{grid-column:1/-1;margin:0 0 4px}
 .play{grid-row:span 2;width:48px;height:48px;border-radius:50%;border:0;background:var(--red);color:#fff;display:grid;place-items:center;cursor:pointer}
@@ -96,7 +96,6 @@ button:focus-visible,.bar:focus-visible{outline:3px solid var(--gold);outline-of
 {
 const RECS=[
   {n:"4",t:"Diálogo: En el bar",s:"Diálogo",sub:"sección 4",id:"dialogo",src:"dialogo-bar.mp3"},
-  {n:"E4",t:"¡Oído cocina!",s:"¡Oído cocina!",sub:"ejercicio 4",id:"dictado",src:"dictado.mp3"},
   {n:"E5",t:"Tienes un mensaje nuevo de Pablo",s:"Pablo",sub:"ejercicio 5",id:"pablo",src:"nota-de-voz-pablo.mp3"}
 ];
 const WORDS=[["hola","cześć"],["buenos días","dzień dobry (do obiadu, ok. 14:00)"],["¿qué tal?","jak tam? (co słychać?)"],["me llamo…","nazywam się…"],["¿cómo te llamas?","jak się nazywasz? (jak masz na imię?)"],["soy de…","jestem z…"],["vivo en…","mieszkam w…"],["trabajo en…","pracuję w…"],["encantado / encantada","miło mi (zachwycony / zachwycona)"],["quiero…","chcę…"],["ponme…","postaw mi… (w barze: poproszę…)"],["el café con leche","kawa z mlekiem"],["la caña","małe piwo z beczki"],["por favor","proszę"],["gracias","dziękuję"],["perdona","wybacz (przepraszam, na „ty”)"],["¿cuánto es?","ile to jest? (ile płacę?)"],["la cuenta","rachunek"],["¿algo más?","coś więcej? (coś jeszcze?)"],["hasta luego","do zobaczenia (na razie)"],["¡Qué guay!","Ale fajnie!"]];
@@ -141,8 +140,8 @@ document.querySelector(".speed").addEventListener("click",e=>{const b=e.target.c
 
 const marca=()=>{const id=location.hash.slice(1);document.querySelectorAll(".box,.wd").forEach(x=>x.classList.toggle("on",x.id===id))};
 marca();addEventListener("hashchange",marca);
-// abierto con #wNN o #dialogo/#pablo/#dictado: intenta sonar solo (algunos móviles lo bloquean: entonces basta tocar)
-{const id=location.hash.slice(1),b=/^(w\d\d|dialogo|pablo|dictado)$/.test(id)&&(document.querySelector("#"+id+".wd")||document.querySelector("#"+id+" .play"));if(b)setTimeout(()=>b.click(),300)}
+// abierto con #wNN o #dialogo/#pablo: intenta sonar solo (algunos móviles lo bloquean: entonces basta tocar)
+{const id=location.hash.slice(1),b=/^(w\d\d|dialogo|pablo)$/.test(id)&&(document.querySelector("#"+id+".wd")||document.querySelector("#"+id+" .play"));if(b)setTimeout(()=>b.click(),300)}
 }
 </script>
 </body>
