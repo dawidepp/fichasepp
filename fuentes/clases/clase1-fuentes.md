@@ -20,6 +20,13 @@ Si algún día se publica, se puede añadir una línea «Fuentes» al final del 
 - PWN: zbędny («taki, bez którego można się obejść»); wkraść się 2 («pojawić się gdzieś niepostrzeżenie lub niepotrzebnie»).
 - Título de las preguntas: «¿Lo has pillado?» (pillar = entender no figura en el DLE; sí coger 9.a); kumać pot. «rozumieć» (PWN).
 
+## Recuadro «Szyk zdania po hiszpańsku» (ejercicio 1)
+- Plan Curricular del Instituto Cervantes, Gramática A1-A2: ausencia de sujeto como norma general («Estudio español»; contraste «Yo soy Clara, ¿y tú?»); interrogativos en posición inicial; interrogativas totales «¿Te llamas Ana?»; proclisis/enclisis (lo escribo / escríbelo).
+- RAE, DPD «signos de interrogación y exclamación» (sin introductores ni orden especial; apéndices ¿no?) y «pronombres personales átonos» (antepuestos al verbo conjugado; pospuestos al imperativo).
+- PWN: czy I «partykuła rozpoczynająca zdanie pytajne».
+- Fuentes polacas: Jacek Gordon, «Język hiszpański dla samouków» (szyk zbliżony do polskiego; pytania tak/nie: ten sam szyk, tylko intonacja i znak ¿); Conversa Spanish Institute (2022), «Pro-drop» (końcówka czasownika pokazuje osobę).
+- Apoyo: SpanishDict, Mango Languages, Dummies (G. Stein).
+
 ## «Cómo suena el español» (ideas de fondo, redactado por nosotros)
 - Sobański, artículo en LingVaria (2015) sobre errores de pronunciación de polacos en español.
 - Szałek, trabajo de la UAM Poznań (2018) sobre la pronunciación del español por polacos.
