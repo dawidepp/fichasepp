@@ -16,6 +16,7 @@ Si algún día se publica, se puede añadir una línea «Fuentes» al final del 
 - WSJP PAN: «już się robi» (pot., gotowość natychmiastowego spełnienia prośby); proszę 8 (pot., zaskoczenie).
 
 ## Ejercicio 1 «¡Un caos total!»
+- «¡Que no cunda el pánico!»: DLE cundir 1.b («propagarse o multiplicarse»); la frase completa no figura como locución. PL: «Bez paniki!».
 - DLE: caos 1.a («confusión, desorden»), total 1. PWN: chaos 1 («stan całkowitego bezładu»), totalny 1 («całkowity, zupełny»).
 - DLE: sobrar 2 (estar de más; «Sobran las explicaciones»); colarse 3.a coloq.; pintar 3 coloq. («aquí no pinto nada»). La frase hecha «sobran las palabras» no figura como tal en el DLE.
 - PWN: zbędny («taki, bez którego można się obejść»); wkraść się 2 («pojawić się gdzieś niepostrzeżenie lub niepotrzebnie»).
