@@ -72,4 +72,4 @@ Si algún día se publica, se puede añadir una línea «Fuentes» al final del 
 ## Descripción de «Vocabulario» (2026-12-05, texto de kopa)
 
 - RAE, DPD «sobrevivir»: normalmente intransitivo, con «a» (sobrevivir a un infarto); transitivo con complemento de cosa solo en el español de América. Por eso: «Sobrevives a tu primer día en España».
-- PL: «przetrwać» = 'przeżyć coś trudnego'; «zestaw przetrwania», igual que en el ejercicio 3.
+- PL: «przetrwać» = 'przeżyć coś trudnego'; «zestaw do przetrwania» (kopa), también en el ejercicio 3. «Imagina:» + minúscula tras los dos puntos.
