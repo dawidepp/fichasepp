@@ -1,5 +1,5 @@
-# Guía del profesor en PDF: une las pestañas exportadas en Markdown del doc (online + presencial)
-# Uso: python3 guia-pdf.py <N> "<título>" online.md presencial.md  -> guia.html ; luego: node render-pdf.js guia.html "Clase N - Guía del profesor.pdf"
+# Guía del profesor en PDF a partir de la pestaña del doc exportada en Markdown (guía única: presencial + notas online)
+# Uso: python3 guia-pdf.py <N> "<título>" guia.md  -> guia.html ; luego: node render-pdf.js guia.html "Clase N - Guía del profesor.pdf"
 import sys, re, markdown, html
 n, titulo, *mds = sys.argv[1:]
 css = """
@@ -26,6 +26,8 @@ tr{break-inside:avoid;page-break-inside:avoid}
 th,td{padding:4px 7px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
 tr:last-child td{border-bottom:none}
 td:first-child{white-space:nowrap}
+td:nth-child(2){width:17%;font-weight:bold;color:var(--red)}
+td:nth-child(4){width:22%;background:var(--teal-soft) !important}
 th{background:var(--red);color:#fff}
 tr:nth-child(even) td{background:#faf8f5}
 """
@@ -37,7 +39,7 @@ for f in mds:
     body = re.sub(r'(<h2>Enlaces de la clase</h2>\s*<ul>.*?</ul>)', r'<blockquote>\1</blockquote>', body, flags=re.S)
     partes.append(f'<section class="part">{body}</section>')
 doc = f"""<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Clase {n} · Guía del profesor</title><style>{css}</style></head><body>
-<div class="hero"><div class="kicker">Español para polacos · Clase {n} · Solo para el profesor</div><h1>{html.escape(titulo)}</h1><p>Guía del profesor: clase online y clase presencial</p></div>
+<div class="hero"><div class="kicker">Español para polacos · Clase {n} · Solo para el profesor</div><h1>{html.escape(titulo)}</h1><p>Guía del profesor: clase presencial y online</p></div>
 {''.join(partes)}</body></html>"""
 open('guia.html', 'w', encoding='utf-8').write(doc)
 print('guia.html')
