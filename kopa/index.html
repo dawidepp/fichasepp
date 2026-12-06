@@ -301,7 +301,8 @@ function answer(q){
   if(!cur)return;
   const s=st(cur), wasDue=s.box===0||s.due<=today(), gap=daysSince(s.last);
   if(q===2&&gap>=7){store.rescued=(store.rescued||[]).concat(today()).slice(-200);rescuedToday++}
-  if(s.last!==today())s.lq=q;
+  // Racha (kopa, 2026-12-06): la primera respuesta del día ES → PL tiene que ser «¡Lo sabía!» en 2 días seguidos; un fallo o «Más o menos» la pone a 0
+  if(s.last!==today()){const r0=s.last?racha(s):0;s.lq=q;if(cur.d==="es"){s.rn=q===2?r0+1:0;s.rd=today()}}
   s.last=today();
   if(q===2&&cur.d==="es"&&!s.okd)s.okd=today();
   if(q===0){s.fails=(s.fails||0)+1;s.iv=0;s.ef=Math.max(EFMIN,s.ef-.2);s.box=1;s.due=today();queue.splice(Math.min(3,queue.length),0,cur)}
@@ -310,6 +311,8 @@ function answer(q){
     else{s.iv=s.iv<1?1:s.iv<3?3:Math.min(MAXD,Math.round(s.iv*s.ef));s.ef=Math.min(EFMAX,s.ef+.05)}
     s.box=boxOf(s.iv);s.due=addDays(s.iv);
   }
+  // con racha a medias, la palabra nueva vuelve sí o sí al día siguiente para poder completarla
+  if(cur.d==="es"&&cur.c===clase&&s.rn>=1&&s.rn<RACHA&&s.due>addDays(1))s.due=addDays(1);
   markDay(cur.c);const sorpresa=extraHit();save();$("recu").hidden=true;if(sorpresa)showCurio();else next();
 }
 
@@ -340,6 +343,9 @@ function render(){
 }
 
 // Objetivo para la clase (kopa, 2026-12-03): reconocer las palabras de la última clase (ES → PL, primera respuesta del último día que la vio).
+// Desde 2026-12-06 (kopa): cuenta solo si la reconoce a la primera en 2 días seguidos (racha >= 2), para que no lo cumpla en un solo día.
+// Datos antiguos sin racha: si la sabía y ya estaba en caja 2 (acertada otro día antes), cuenta como racha 2.
+const racha=s=>!s?0:s.rn!==undefined?s.rn:s.lq===2?(s.box>=2?2:1):0, RACHA=2;
 // OBJ = parte que tiene que reconocer (1 = todas); se puede cambiar por alumno en alumnos/alumnos.json
 const OBJ=1, LISTA="listo";
 // Curiosidades = premio sorpresa (kopa, 2026-12-03): una al día como máximo, cuando sigue practicando después de «¡Hecho por hoy!» y contesta CURN fichas más.
@@ -363,12 +369,12 @@ function extraHit(){if(!extra||!CURIOS.length)return false;const t=today();if(!s
 function showCurio(){cur=null;flipped=false;render();const c=curioNow;
   $("slot").innerHTML=`<div class="done curio"><div class="ctag">🎁 Ciekawostka</div><h3>${c.t}</h3><p>${c.pl}</p><p class="es">ES: ${c.es}</p><button class="big" id="seguir">Seguir</button></div>`;
   $("seguir").onclick=()=>next()}
-function progreso(){const ws=clase.palabras,N=ws.length,meta=Math.ceil(OBJ*N),ya=ws.filter(w=>estado(clase,w,"es")==="sabe").length;return {N,meta,ya,ok:ya>=meta}}
+function progreso(){const ws=clase.palabras,N=ws.length,meta=Math.ceil(OBJ*N),ya=ws.filter(w=>racha(store[kOf({c:clase,w,d:"es"})])>=RACHA).length;return {N,meta,ya,ok:ya>=meta}}
 function renderGoal(){
   const g=progreso(),el=$("goal");el.classList.toggle("ok",g.ok);$("wa").hidden=g.ok;
   const pct=g.ok?100:Math.round(Math.min(1,g.ya/g.meta)*100);
   el.innerHTML=(g.ok?`<b>¡Has alcanzado tu objetivo!</b><span>Envía tu resumen por WhatsApp a tu profe.</span>`
-   :`<b>Objetivo para la clase</b><span>${g.meta>=g.N?`Reconocer las ${g.N} palabras nuevas: llevas ${g.ya} de ${g.N}.`:`Reconocer ${g.meta} de las ${g.N} palabras nuevas: llevas ${Math.min(g.ya,g.meta)}.`}</span>`)
+   :`<b>Objetivo para la clase</b><span>${g.meta>=g.N?`Reconocer las ${g.N} palabras nuevas a la primera, 2 días seguidos: llevas ${g.ya} de ${g.N}.`:`Reconocer ${g.meta} de las ${g.N} palabras nuevas a la primera, 2 días seguidos: llevas ${Math.min(g.ya,g.meta)}.`}</span>`)
    +`<div class="bar" role="progressbar" aria-label="Progreso del objetivo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div>`
    +(g.ok?`<a class="big wa" href="${waLink()}" target="_blank" rel="noopener">Enviar resumen al profe</a>`:"");
 }
@@ -382,7 +388,7 @@ function summary(){
   const fl=w=>(st({c:clase,w,d:"es"}).fails||0)+(st({c:clase,w,d:"pl"}).fails||0);
   const hard=ws.filter(w=>fl(w)>0).sort((a,b)=>fl(b)-fl(a)).slice(0,5).map(w=>w[0]+" ("+fl(w)+")");
   const ok=progreso().ok;
-  const t="¡Hola! "+(n?"Soy "+n+". ":"")+"Mi resumen de fichas:\nÚltima clase: "+clase.titulo+"\nDías practicando las palabras nuevas: "+dias+"\nES → PL (la reconoce): "+line(es)+"\nPL → ES (la dice en español): "+line(pl)+"\nMás falladas: "+(hard.length?hard.join(", "):"ninguna")+"\n"+(ok?"✅ ¡"+LISTA[0].toUpperCase()+LISTA.slice(1)+" para la clase!":"⚠️ Aún no: objetivo reconocer "+Math.ceil(OBJ*N)+" de "+N+" (ES → PL)")+"\n🔑 Copia: "+copia();
+  const t="¡Hola! "+(n?"Soy "+n+". ":"")+"Mi resumen de fichas:\nÚltima clase: "+clase.titulo+"\nDías practicando las palabras nuevas: "+dias+"\nES → PL (la reconoce): "+line(es)+"\nPL → ES (la dice en español): "+line(pl)+"\nMás falladas: "+(hard.length?hard.join(", "):"ninguna")+"\n"+(ok?"✅ ¡"+LISTA[0].toUpperCase()+LISTA.slice(1)+" para la clase!":"⚠️ Aún no: objetivo reconocer "+Math.ceil(OBJ*N)+" de "+N+" (ES → PL) 2 días seguidos; lleva "+progreso().ya)+"\n🔑 Copia: "+copia();
   $("summary").textContent=t;
   $("wa").href=waLink(t);
 }
@@ -431,7 +437,7 @@ function restaurar(txt){
     const [id,cs]=p.split(":"),c=CLASES.find(x=>String(x.id)===id);if(!c)return;
     c.palabras.forEach((w,i)=>["es","pl"].forEach((d,j)=>{const v=B36.indexOf(cs[2*i+j]);if(v<=0)return;
       const box=Math.floor(v/4),lq=v%4,s={box,iv:IV[box],ef:EF0,due:addDays(Math.floor(IV[box]/2))};
-      if(lq)s.lq=lq-1;if(box||lq)s.last=ayer;if(d==="es"&&(lq===3||box>=2||B36.indexOf(cs[2*i+1])>0))s.okd=ayer;
+      if(lq)s.lq=lq-1;if(d==="es"&&lq===3){s.rn=box>=2?2:1;s.rd=ayer}if(box||lq)s.last=ayer;if(d==="es"&&(lq===3||box>=2||B36.indexOf(cs[2*i+1])>0))s.okd=ayer;
       nuevo[kOf({c,w,d})]=s;n++}))});
   if(!n&&!nuevo.curS)return false;
   fx.forEach(x=>{const [id,i,k]=x.split(".").map(Number),c=CLASES.find(y=>y.id===id),w=c&&c.palabras[i];if(!w||!k)return;
