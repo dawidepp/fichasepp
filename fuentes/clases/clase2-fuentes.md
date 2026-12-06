@@ -17,3 +17,7 @@ DLE (dle.rae.es), consultado en el navegador:
 - ¿te vienes? (venirse, coloquial): sin acepción específica en el DLE; uso habitual en España, apoyo en SpanishDict.
 
 PWN (sjp.pwn.pl): umówić się «zaplanować spotkanie z kimś»; współlokator «jeden z lokatorów zajmujących jedno mieszkanie»; sympatyczny «wzbudzający sympatię…»; weekend; wypad «krótkotrwałe wyjście lub wyjazd dokądś».
+
+## Frase hecha (kopa eligió, 2026-12-06)
+
+- ser uña y carne: DLE (s. v. uña) «ser uña y carne dos o más personas. loc. verb. coloq. Haber estrecha amistad entre ellas. Se conocían solo del trabajo, pero ahora son uña y carne.» Polaco: dosł. „być paznokciem i ciałem” (używa się jak: być nierozłącznymi).
