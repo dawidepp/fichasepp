@@ -21,3 +21,16 @@ PWN (sjp.pwn.pl): umówić się «zaplanować spotkanie z kimś»; współlokato
 ## Frase hecha (kopa eligió, 2026-12-06)
 
 - ser uña y carne: DLE (s. v. uña) «ser uña y carne dos o más personas. loc. verb. coloq. Haber estrecha amistad entre ellas. Se conocían solo del trabajo, pero ahora son uña y carne.» Polaco: dosł. „być paznokciem i ciałem” (używa się jak: być nierozłącznymi).
+
+## Diálogo: 3 propuestas (2026-12-06, texto propio)
+
+Textos en clase2-dialogo-propuestas.md. Datos culturales comprobados:
+
+- Se sale tarde (propuesta 1, «a las once es pronto»): National Geographic, «The real city that never sleeps: discovering nightlife in Madrid» (se cena hacia las 22:00, copas hasta las 2:30, discotecas hasta las 6:00); Madrid City Tourism (Ayuntamiento), «Malasaña de noche» (pistas llenas a las 4 de la madrugada); Lonely Planet, «Late-night dining in Spain» (restaurantes llenos a partir de las 21:00).
+- Plaza del Dos de Mayo = corazón de Malasaña, llena de bares con terraza: Madrid City Tourism (punto de interés «Plaza Dos de Mayo»); Time Out Madrid («el corazón del barrio de Malasaña», punto de partida para las primeras cañas).
+- Intercambios de idiomas en bares (propuesta 2): Madrid City Tourism, «Locales de intercambio de idiomas» (gratis, pagas lo que tomas; p. ej. cada jueves); IFEMA, guía «Intercambio de idiomas en Madrid» (un rato en un idioma y luego en el otro; Lola 09, miércoles 20:00–23:00, sobre todo inglés y español); Meetup «Intercambios de idiomas en bares de Madrid».
+- Partido el sábado a las 21:00: LaLiga 25/26, jornada 7 (Soccerway: sábado 14:00, 16:15, 18:30 y 21:00); web oficial del Atlético de Madrid («Atleti»).
+- Chiste del boli: DLE, apuntar 4 «Tomar nota por escrito de algo», 5 «Inscribir a alguien en una lista… U. t. c. prnl.», 6 «Contar con alguien e incluirlo en las actividades de un grupo. U. m. c. prnl. Se apunta a todas las juergas». DLE boli «coloq. bolígrafo».
+- Saludos (propuesta 3): The Local Spain (entre hombre y mujer o entre mujeres, dos besos; entre dos hombres, la mano o un abrazo según la confianza); Público, «Tío, ¿tengo que darte un beso?» (Asociación Española de Protocolo: entre hombres «lo habitual… es darse la mano»; con confianza, el abrazo; Ana María Cestero: el beso entre varones no funciona como saludo habitual); Lumen Learning, «Esbozos culturales: los besos entre hispanos» (en España, los amigos varones se dan la mano).
+- El Rastro (propuesta 3): Madrid City Tourism (domingos y festivos, de 9:00 a 15:00, «la experiencia del Rastro culmina tomando el aperitivo»; Lavapiés, barrio multicultural junto al Rastro); visitmadrid.es (Comunidad de Madrid), «La Latina y El Rastro» (solo domingos y festivos, 9:00–15:00; «ritual del aperitivo», el vermú en La Latina).
+- DLE (en el navegador): madrugar «Levantarse al amanecer o muy temprano»; pijama; fatal 3.a «malo»; tío 4 «apelativo para designar a un amigo o compañero»; hombre 4 interj. («¡No, hombre!»).
