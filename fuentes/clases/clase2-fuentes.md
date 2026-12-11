@@ -44,3 +44,11 @@ kopa descarta la historia continua: cada clase con personajes y formato distinto
 - Consejo de Europa, MCER Volumen complementario (2020): actividades de mediación (transmitir información concreta, traducir un texto escrito, hacer de intermediario en situaciones informales entre amigos).
 - British Council TeachingEnglish, «Revising lexis: quality or quantity?»: el reciclaje frecuente es esencial; pocos manuales reciclan el léxico.
 - TPR Storytelling (Wikipedia): historia creada con el alumno a partir de las estructuras meta, y después lectura con las mismas estructuras.
+
+## Horóscopo (2026-12-11)
+
+- Género: el Plan Curricular del Instituto Cervantes recoge «horóscopos» entre los géneros escritos de A2 (inventario de géneros discursivos A1-A2).
+- Signos: DLE «escorpio» y «géminis» (adj. «Dicho de una persona, nacida bajo el signo zodiacal de…»; ej. «Yo soy escorpio, ella es piscis»: persona en minúscula); DLE «escorpión» (el signo se llama Escorpión; «Escorpio» también se usa); DLE «signo» («Ha nacido bajo el signo de Piscis»); DPD «zodíaco» (Zodíaco con mayúscula como zona celeste). Polaco, PWN (sjp.pwn.pl): Bliźnięta, Koziorożec, Strzelec, Wodnik «jeden ze znaków zodiaku».
+- Gramática «ir a + infinitivo»: RAE, Nueva gramática básica 15.11.2.2 («ir a + infinitivo» ‘posterioridad’: Vas a caerte). PCIC: «ir a» entre las perífrasis de infinitivo de A2 (kopa ya aceptó «ir a + infinitivo» en las clases 1-2). Paralelo polaco: PWN «iść» 2 «udawać się gdzieś, aby wykonać jakąś czynność» (idę spać).
+- Palabras extra (DLE + PWN): quedar 1.a «Estar, detenerse… en un lugar. U. t. c. prnl. Hoy me quedaré en casa y no saldré con los amigos» (≠ quedar 5 «Concertar una cita»); invitar «Pagar el gasto que haga… otra persona. ¿Me invitas a una copa?» = PWN stawiać 6 pot. «fundować komuś poczęstunek w restauracji…»; fatal 3.a «malo» = PWN fatalny 3 «bardzo zły»; fiesta «Reunión de gente para celebrar algo o divertirse» = PWN impreza 2 pot. «zabawa, spotkanie towarzyskie»; volver «Ir al lugar de donde se partió»; improvisar «Hacer algo sin haberlo preparado antes» = PWN improwizacja 2; karaoke.
+- «Madame Pepa»: búsqueda web sin resultados de una persona real con ese nombre de vidente.
