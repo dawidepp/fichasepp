@@ -34,3 +34,13 @@ Textos en clase2-dialogo-propuestas.md. Datos culturales comprobados:
 - Saludos (propuesta 3): The Local Spain (entre hombre y mujer o entre mujeres, dos besos; entre dos hombres, la mano o un abrazo según la confianza); Público, «Tío, ¿tengo que darte un beso?» (Asociación Española de Protocolo: entre hombres «lo habitual… es darse la mano»; con confianza, el abrazo; Ana María Cestero: el beso entre varones no funciona como saludo habitual); Lumen Learning, «Esbozos culturales: los besos entre hispanos» (en España, los amigos varones se dan la mano).
 - El Rastro (propuesta 3): Madrid City Tourism (domingos y festivos, de 9:00 a 15:00, «la experiencia del Rastro culmina tomando el aperitivo»; Lavapiés, barrio multicultural junto al Rastro); visitmadrid.es (Comunidad de Madrid), «La Latina y El Rastro» (solo domingos y festivos, 9:00–15:00; «ritual del aperitivo», el vermú en La Latina).
 - DLE (en el navegador): madrugar «Levantarse al amanecer o muy temprano»; pijama; fatal 3.a «malo»; tío 4 «apelativo para designar a un amigo o compañero»; hombre 4 interj. («¡No, hombre!»).
+
+## Formatos de texto y de tarea (2026-12-11)
+
+kopa descarta la historia continua: cada clase con personajes y formato distintos, mismo método, repaso acumulativo de palabras. Fuentes para el menú de formatos:
+- Plan Curricular del Instituto Cervantes, «Géneros discursivos y productos textuales», inventario A1-A2 (cvc.cervantes.es): A2 recoge, entre otros, anuncios de alojamiento, horóscopos, relatos breves simplificados, diarios breves, notas y mensajes, cartas y correos de invitación, noticias muy predecibles, recetas, cartas de restaurante, programación de radio y TV.
+- British Council TeachingEnglish, «Six types of task for TBL» (Jane Willis): listar, ordenar y clasificar, emparejar, comparar, resolver problemas, contar experiencias e historias.
+- British Council TeachingEnglish, «What is an information gap activity?».
+- Consejo de Europa, MCER Volumen complementario (2020): actividades de mediación (transmitir información concreta, traducir un texto escrito, hacer de intermediario en situaciones informales entre amigos).
+- British Council TeachingEnglish, «Revising lexis: quality or quantity?»: el reciclaje frecuente es esencial; pocos manuales reciclan el léxico.
+- TPR Storytelling (Wikipedia): historia creada con el alumno a partir de las estructuras meta, y después lectura con las mismas estructuras.

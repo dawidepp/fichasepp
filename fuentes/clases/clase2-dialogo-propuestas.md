@@ -1,5 +1,7 @@
 # Clase 2 · Diálogo · 3 propuestas para kopa (2026-12-06)
 
+> **Descartadas (kopa, 2026-12-11):** no seguimos la historia de Dawid; cada clase tendrá personajes y formato nuevos. Se guardan solo como referencia.
+
 Las tres usan las 20 palabras de la clase 2 + «ser uña y carne» (comprobado con script) y tres voces cada una.
 Cuando kopa elija, la elegida pasa al libro y al guion de ElevenLabs. Fuentes en clase2-fuentes.md.
 
