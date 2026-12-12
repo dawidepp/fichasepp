@@ -13,6 +13,17 @@ Marcas: **negrita** = fichas de la clase 2, *cursiva* = fichas de la clase 1.
 3. Buscas piso. ¿Para qué signo es una buena semana? (Virgo)
 4. ¿Por qué la tía Pepa dice «¡Qué va!» al final? (Porque las estrellas nunca le dicen nada de ella.)
 
+## Gramática (antes de los ejercicios; kopa 2026-12-12)
+**Jak mówić o przyszłości: ir a + bezokolicznik.** Żeby powiedzieć, co zrobisz albo co się wydarzy, używasz czasownika ir (iść) + a + bezokolicznik. Działa jak polskie «idę spać» albo angielskie «going to». Odmieniasz tylko ir: voy, vas, va, vamos, vais, van. Bezokolicznik się nie zmienia.
+| Zdanie | Wzór | Przykład |
+| twierdzące | ir + a + bezokolicznik | Vas a tener mucha suerte. |
+| przeczące | no + ir + a + bezokolicznik | No voy a perder dinero. |
+| pytające | ¿(qué, dónde…) + ir + a + bezokolicznik? | ¿Qué va a pasar esta semana? |
+✗ Voy llamar → ✓ Voy a llamar · ✗ Vas a tienes → ✓ Vas a tener
+Fuentes: RAE, Nueva gramática básica 15.11.2.2 («ir a + infinitivo», ‘posterioridad’: Vas a caerte); PCIC A2 (ir a); PWN iść 2 («idę spać»). Sin fila de imperativo: «vamos a + inf.» exhortativo no aparece en la NGB básica (no comprobado).
+
+kopa (2026-12-12): ejercicios 1, 2 y 3 aprobados; el 4 fuera; el 5 (móvil) pendiente de respuesta. Nueva estructura: varios textos de tipos distintos por clase → segundo texto escrito: opciones enviadas: 1) El tablón del barrio (anuncios; favorito de Claude), 2) Test de revista «¿Tienes suerte?», 3) Diario «Una semana de locos».
+
 ## Ejercicio 1 · ¡Toco madera! (oral, 5 min)
 El profe lee una predicción y el alumno reacciona con una de las 5 reacciones del recuadro (¡Ojalá!, ¡Qué va!, ¡Madre mía!, ¡Toco madera!, ¡No es para tanto!). Después cambian: lee el alumno y reacciona el profe. Como «¡Oído cocina!» de la clase 1: que las reacciones salgan solas.
 Predicciones del libro:
@@ -31,7 +42,7 @@ El alumno llama al programa de radio; el profe es la tía Pepa. Pasos en el libr
 ## Ejercicio 3 · Mi semana de verdad (escribir, 7 min)
 El alumno escribe 4 frases sobre lo que de verdad va a hacer esta semana (trabajo, dinero, amor o familia, salud), siempre con «Voy a…». Ej.: «Esta **semana** voy a *trabajar* mucho.» «El sábado voy a **llamar** a mi madre.» Luego las lee y el profe reacciona. Pasa del «vas a» del texto al «voy a» de su vida.
 
-## Ejercicio 4 · Hoy la astróloga eres tú (escribir y hablar, 8 min)
+## (Quitado por kopa, repetitivo) Ejercicio 4 · Hoy la astróloga eres tú (escribir y hablar, 8 min)
 El alumno escribe el horóscopo de la semana del profe: 3 frases como la tía Pepa (amor, dinero, salud) con «Vas a…». Luego lo lee en voz alta como en la radio y el profe reacciona. Ej.: «Profe, esta **semana** vas a **ganar** mucho **dinero**.»
 
 ## Ejercicio 5 · 📱 Un horóscopo de verdad (leer en el móvil, 5 min)
