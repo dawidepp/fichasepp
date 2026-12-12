@@ -22,7 +22,7 @@ Marcas: **negrita** = fichas de la clase 2, *cursiva* = fichas de la clase 1.
 ✗ Voy llamar → ✓ Voy a llamar · ✗ Vas a tienes → ✓ Vas a tener
 Fuentes: RAE, Nueva gramática básica 15.11.2.2 («ir a + infinitivo», ‘posterioridad’: Vas a caerte); PCIC A2 (ir a); PWN iść 2 («idę spać»). Sin fila de imperativo: «vamos a + inf.» exhortativo no aparece en la NGB básica (no comprobado).
 
-kopa (2026-12-12): ejercicios 1, 2 y 3 aprobados; el 4 fuera; el 5 (móvil) pendiente de respuesta. Nueva estructura: varios textos de tipos distintos por clase → segundo texto escrito: opciones enviadas: 1) El tablón del barrio (anuncios; favorito de Claude), 2) Test de revista «¿Tienes suerte?», 3) Diario «Una semana de locos».
+kopa (2026-12-12): ejercicios 1, 2 y 3 aprobados; el 4 fuera; el 5 (móvil) SE QUEDA (17:48) con giro de kopa: el alumno solo busca palabras de las fichas 1 y 2; si encuentra 3, la tía Pepa le promete suerte. Nueva estructura: varios textos de tipos distintos por clase → segundo texto escrito: opciones enviadas: 1) El tablón del barrio (anuncios; favorito de Claude), 2) Test de revista «¿Tienes suerte?», 3) Diario «Una semana de locos».
 
 ## Ejercicio 1 · ¡Toco madera! (oral, 5 min)
 El profe lee una predicción y el alumno reacciona con una de las 5 reacciones del recuadro (¡Ojalá!, ¡Qué va!, ¡Madre mía!, ¡Toco madera!, ¡No es para tanto!). Después cambian: lee el alumno y reacciona el profe. Como «¡Oído cocina!» de la clase 1: que las reacciones salgan solas.
@@ -47,3 +47,11 @@ El alumno escribe el horóscopo de la semana del profe: 3 frases como la tía Pe
 
 ## Ejercicio 5 · 📱 Un horóscopo de verdad (leer en el móvil, 5 min)
 El alumno abre en el móvil el horóscopo semanal de una revista española (enlace en la guía), busca su signo y dice si es una buena semana o no, y encuentra 3 palabras de las fichas. No hace falta entenderlo todo (usan el futuro: «conocerás», «darás»). Objetivo: ver que ya entiende algo de un texto real de España.
+
+### Ejercicio 5 · versión aprobada (kopa, 2026-12-12)
+Libro: «Abre el horóscopo de tu signo en el móvil. No tienes que entenderlo todo: busca palabras de tus fichas. ¿Encuentras 3? Entonces la tía Pepa tiene un mensaje para ti: ⭐⭐⭐ ¡Esta semana vas a tener mucha suerte!»
+Guía (Enlaces de la clase), de más fácil a más difícil, todos gratis y comprobados el 2026-12-12:
+- Diez Minutos, horóscopo diario (apartados cortos Suerte / Trabajo / Amor): https://www.diezminutos.es/horoscopo/diario/
+- Lecturas, horóscopo semanal (resumen de una frase por signo + texto largo): https://www.lecturas.com/horoscopo/semanal · por signo: https://www.lecturas.com/horoscopo/aries (tauro, geminis, cancer, leo, virgo, libra, escorpio, sagitario, capricornio, acuario, piscis)
+- ¡Hola!, por signo (texto «Esta semana…», más largo y difícil): https://www.hola.com/horoscopo/aries/ (mismo patrón para cada signo)
+Nota para el profe: los horóscopos reales usan el futuro (tendrás, conocerás); no hace falta explicarlo, solo buscar palabras conocidas (semana, amor, dinero, pareja, suerte, trabajo…).
