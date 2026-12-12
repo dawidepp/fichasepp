@@ -63,3 +63,11 @@ kopa: las 21 palabras antiguas se hicieron para un diálogo y no encajan en el h
 - «¡Madre mía!» no está en el DLE: Wikcionario «madre mía» (interjección de sorpresa); Collins Spanish-English «¡madre mía! good heavens!».
 - Polaco, PWN (sjp.pwn.pl): dziać się «odbywać się, stawać się, zdarzać się»; zarobić 1; wygrać 1-2; zgubić 1; szef 1; partner 3 «osoba pozostająca w związku uczuciowym…»; przystojny 1; namolny pot. «narzucający się komuś do znudzenia»; męczący; spokojny 1, spokojnie 1; pieniądze; znaki zodiaku; oby «partykuła wyrażająca życzenie…»; skąd II «wykrzyknik zaprzeczający temu, co ktoś powiedział»; odpukać 2 «zgodnie z przesądem zapukać kilka razy dla zabezpieczenia przed urokiem»; uparciuch pot.; kochany I 1; synonimy: «urodzić się pod szczęśliwą gwiazdą» = mieć szczęście, «bujać w obłokach» (bujać) = marzyć. WSJP PAN: «Matko Boska / matko jedyna» «używane w sytuacji wzburzenia emocjonalnego».
 - Ejemplos: frases propias (no copiadas de los diccionarios).
+
+## Horóscopo versión 5 (2026-12-12)
+
+Estilo comprobado en varios horóscopos reales de la prensa española, leídos en el navegador el 2026-12-12 (texto propio, nada copiado):
+- ¡Hola!, «Horóscopo de hoy, sábado 12 de diciembre» (textos largos; «esta semana…», planetas en tu signo, consejos en tú).
+- Diez Minutos, «Horóscopo diario 12 diciembre 2026» (apartados Suerte / Trabajo / Amor; frases cortas: «si no tienes pareja…», «una llamada inesperada», avisos sobre gastos).
+- Lecturas, «Horóscopo semanal. Del 7 al 13 de diciembre del 2026» (resumen de una frase por signo, con el signo dentro de la frase; temas: trabajo, dinero, pareja, celos, «darás con un amor muy especial»).
+- DLE: celoso 1; contento 1.a; nervioso (antónimo tranquilo); gastar 1; noticia 1.a.

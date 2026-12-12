@@ -1,7 +1,36 @@
-# Clase 2 · «Lo que dicen las estrellas» · Texto principal: «El horóscopo de la semana» (versión 4, 2026-12-11)
+# Clase 2 · «Lo que dicen las estrellas» · Texto principal: el horóscopo de la semana en la radio (versión 5, 2026-12-12)
 
-kopa (2026-12-11): palabras nuevas pensadas para el horóscopo (clase2-palabras-horoscopo.md, frase hecha «estar en las nubes»); las 21 antiguas, archivadas. Una frase por signo, estilo de horóscopo real, audio con sonido de radio. Se mantiene el tono de Aries, Virgo y Capricornio de la versión 3, ahora con las palabras nuevas.
-Comprobado con script: las 21 piezas nuevas; repaso de la clase 1: hola, ¿qué tal?, ¿cómo te llamas?, perdona, trabajas, quieres, cañas, gracias, hasta luego, ¡qué guay!, el barrio; ninguna palabra de la lista antigua; 15 × ir a + infinitivo; 251 palabras.
+kopa (2026-12-12) sobre la v4: muchas frases forzadas (Piscis, Capricornio, Sagitario, Escorpio, Cáncer; en Virgo «todo perfecto» + «improvisa» no casan). Reescrito con el estilo de horóscopos reales de prensa española (¡Hola!, Diez Minutos, Lecturas: predicciones sencillas de amor, trabajo, dinero y salud; «si no tienes pareja…», «cuidado con el dinero», una llamada de alguien, sin chistes). Las reacciones (¡Ojalá!, ¡Toco madera!, ¡Madre mía!, ¡Qué va!) y «¿De qué signo eres?» pasan a un locutor que habla con Madame Pepa (dos voces, como un programa de radio).
+Comprobado con script: las 21 piezas nuevas; ninguna palabra de la lista antigua; 17 × ir a + infinitivo; 259 palabras. Clase 1: buenos días, hola, ¿qué tal?, muy bien, gracias, trabajo/trabajas, (te) quiere, hasta luego.
+
+**Locutor:** ¡Buenos días! Hoy está con nosotros Madame Pepa, con el horóscopo de la semana. ¡Hola, Pepa! ¿Qué tal?  
+**Pepa:** ¡Hola, guapo! Muy bien, gracias.  
+**Locutor:** Pepa, ¿qué va a pasar esta semana?  
+**Pepa:** Muchas cosas… Pero primero dime: ¿de qué signo eres?  
+**Locutor:** Soy Tauro.  
+**Pepa:** Pues vamos a ver lo que dicen las estrellas.  
+- **Aries:** Esta semana vas a tener mucho trabajo, pero tu jefa va a estar muy contenta contigo.
+- **Tauro:** Vas a tener mucha suerte y, de salud, vas a estar muy bien.
+**Locutor:** ¡Ojalá! Y lo de la salud… ¡toco madera!  
+- **Géminis:** Estos días vas a estar un poco celoso, pero tranquilo: tu pareja te quiere.
+- **Cáncer:** Alguien de tu familia te va a llamar con una noticia muy buena.
+- **Leo:** En el amor, todo va a ir muy bien: ¡vas a estar más guapo que nunca!
+- **Virgo:** Si buscas trabajo, esta semana lo vas a encontrar.
+- **Libra:** Si no tienes pareja, el amor va a llegar cuando menos lo esperas.
+- **Escorpio:** En el trabajo, alguien un poco pesado te va a poner nervioso, pero tú, tranquilo.
+- **Sagitario:** Es el momento de decir que sí a algo nuevo: no tienes nada que perder.
+- **Capricornio:** Trabajas mucho y por fin vas a ganar más dinero.
+- **Acuario:** Cuidado con el dinero: esta semana vas a gastar mucho.
+- **Piscis:** Toda la semana vas a estar en las nubes, porque el amor está muy cerca.
+**Locutor:** ¡Madre mía, Pepa, qué semana! ¿Y tú? ¿Vas a tener suerte?  
+**Pepa:** ¡Qué va! A mí las estrellas nunca me dicen nada… ¡Hasta la semana que viene!  
+**Locutor:** ¡Gracias, Pepa! ¡Hasta luego!  
+
+Palabras extra: Madame Pepa, el horóscopo, dime, pues, las estrellas, contenta contigo (DLE contento 1.a), estos días, celoso (DLE 1 «Que tiene celos»), la familia, una noticia, más guapo que nunca, si buscas, llegar, cuando menos lo esperas, poner nervioso (DLE nervioso: antónimo tranquilo), el momento, decir que sí, algo nuevo, no tienes nada que perder, por fin, ¡cuidado!, gastar (DLE 1 «Emplear el dinero en algo»), cerca, nunca, nada.
+
+---
+
+## Versión 4 (descartada por kopa el 2026-12-11: «no me gusta para nada»)
 
 - ¡Hola, hola! ¿Qué tal? Aquí Madame Pepa con el horóscopo de la semana: ¿qué va a pasar en el amor, en el trabajo y con el dinero? ¡Vamos a ver lo que dicen las estrellas!
 - Aries: Vas a encontrar el amor en el bar de tu barrio: alguien muy guapo te va a preguntar «Perdona, ¿cómo te llamas?».
@@ -19,8 +48,6 @@ Comprobado con script: las 21 piezas nuevas; repaso de la clase 1: hola, ¿qué 
 - ¡Y esto es todo! Salud, dinero y amor para todos… ¡Gracias por escuchar y hasta la próxima semana!
 
 Palabras extra (no están en la lista; se entienden por el contexto o van en el glosario): Venus, la Luna, los astros, el signo, por la mañana / por la tarde, típico, te pide sofá (DLE «pedirle el cuerpo algo a alguien» ‘apetecerlo’), tu madre, cariño, todo el mundo, siempre, perfecto, improvisa, te ayudan, tu ex (DLE ex ‘persona que ha dejado de ser cónyuge o pareja sentimental de otra’), otra vez, contestar, la lotería, bueno, el viernes, cierra el ordenador, dile, muy bien de salud, toda la semana, ¡cuidado!, el móvil (DLE 4.a, u. m. en España), escuchar, la próxima semana.
-
----
 
 ## Versión 3 (descartada: usaba las palabras antiguas)
 
