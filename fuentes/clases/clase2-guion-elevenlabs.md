@@ -24,5 +24,61 @@ LOCUTOR: [alegre] ¡Gracias, tía Pepa! ¡Hasta luego!
 1. Cortinilla (entrada y salida), 8 s: «Upbeat Spanish morning radio show jingle, bright acoustic guitar, light brass stabs and hand claps, cheerful and warm, ends with a clean final hit, instrumental, no vocals, 8 seconds.»
 2. Fondo, 2 min 30 s: «Soft, light background music for a radio horoscope segment, gentle harp and warm synth pads over a soft brushed shuffle beat, a touch of mystery but friendly, steady and even volume with no big changes, instrumental, no vocals, 2 minutes 30 seconds.»
 
+## Fichas · las 22 palabras (voz de hombre, una caja)
+[claro, pronunciación cuidada] Pasar. [pausa larga]
+Tener suerte. [pausa larga]
+Encontrar. [pausa larga]
+Ganar. [pausa larga]
+Perder. [pausa larga]
+Llamar. [pausa larga]
+El amor. [pausa larga]
+El dinero. [pausa larga]
+La salud. [pausa larga]
+La semana. [pausa larga]
+El jefe. [pausa larga]
+La pareja. [pausa larga]
+Guapo. [pausa larga]
+Pesado. [pausa larga]
+Tranquilo. [pausa larga]
+¿De qué signo eres? [pausa larga]
+¡Ojalá! [pausa larga]
+¡Qué va! [pausa larga]
+¡Madre mía! [pausa larga]
+¡Toco madera! [pausa larga]
+Estar en las nubes. [pausa larga]
+¡No es para tanto!
+
+## Fichas · formas femeninas (voz de mujer, una caja)
+[claro, pronunciación cuidada] La jefa. [pausa larga]
+Guapa. [pausa larga]
+Pesada. [pausa larga]
+Tranquila.
+
+## Fichas · los 22 ejemplos (voz de hombre, una caja)
+[natural] ¿Qué va a pasar esta semana? [pausa larga]
+¡Hoy tienes suerte! [pausa larga]
+Vas a encontrar trabajo. [pausa larga]
+Vas a ganar mucho dinero. [pausa larga]
+Hoy no vas a perder dinero. [pausa larga]
+Tu jefe te va a llamar. [pausa larga]
+En el amor, tienes suerte. [pausa larga]
+No tengo dinero. [pausa larga]
+¿Y la salud? Bien, gracias. [pausa larga]
+Esta semana trabajo mucho. [pausa larga]
+Mi jefa es un poco pesada. [pausa larga]
+¿Tienes pareja? [pausa larga]
+¡Qué guapa estás hoy! [pausa larga]
+¡Qué pesado eres! [pausa larga]
+Esta semana va a ser tranquila. [pausa larga]
+¿De qué signo eres? Soy Leo. [pausa larga]
+Vas a ganar dinero. ¡Ojalá! [pausa larga]
+¿Tienes pareja? ¡Qué va! [pausa larga]
+¡Madre mía, qué suerte! [pausa larga]
+De salud, muy bien… ¡toco madera! [pausa larga]
+Perdona, hoy estoy en las nubes. [pausa larga]
+¡Madre mía, qué semana! Tranquilo, no es para tanto.
+
+Orden = orden de la app (fichas.html, clase 2): p01-p22 y e01-e22; las formas femeninas se unen a p11, p13, p14 y p15.
+
 ## Archivos que necesita Claude
-- voces.mp3 (todo el diálogo en un archivo), cortinilla.mp3, fondo.mp3. Si el efecto [golpes en la madera] suena mal, se borra la etiqueta y se vuelve a generar.
+- voces.mp3 (todo el diálogo en un archivo), cortinilla.mp3, fondo.mp3, palabras-hombre.mp3, palabras-mujer.mp3, ejemplos.mp3. Si el efecto [golpes en la madera] suena mal, se borra la etiqueta y se vuelve a generar.
