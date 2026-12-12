@@ -1,6 +1,6 @@
 # Clase 2 · «Lo que dicen las estrellas» · Texto principal: el horóscopo de la semana en la radio (versión final, 2026-12-12)
 
-kopa (2026-12-12) aprueba la v5 («me gusta ahora, eso es») con 3 cambios: la astróloga se llama «tía Pepa» (antes Madame Pepa); Géminis: nueva segunda parte; Piscis: más lógico («estar en las nubes» = despistado → no es buen momento para decisiones importantes). Estilo de horóscopos reales de prensa española (¡Hola!, Diez Minutos, Lecturas); las reacciones las dice el locutor (dos voces).
+kopa (2026-12-12) aprueba la v5 («me gusta ahora, eso es») con 3 cambios (y después Géminis con la frase de kopa «respira, que no es para tanto», que entra en la lista): la astróloga se llama «tía Pepa» (antes Madame Pepa); Géminis: nueva segunda parte; Piscis: más lógico («estar en las nubes» = despistado → no es buen momento para decisiones importantes). Estilo de horóscopos reales de prensa española (¡Hola!, Diez Minutos, Lecturas); las reacciones las dice el locutor (dos voces).
 Comprobado con script: las 21 piezas nuevas; ninguna palabra de la lista antigua; 18 × ir a + infinitivo; 271 palabras. Clase 1: buenos días, hola, ¿qué tal?, muy bien, gracias, trabajo/trabajas, hasta luego.
 «Tía Pepa»: búsqueda web (2026-12-12) sin ninguna astróloga o vidente real con ese nombre.
 
@@ -13,7 +13,7 @@ Comprobado con script: las 21 piezas nuevas; ninguna palabra de la lista antigua
 - **Aries:** Esta semana vas a tener mucho trabajo, pero tu jefa va a estar muy contenta contigo.
 - **Tauro:** Vas a tener mucha suerte y, de salud, vas a estar muy bien.
 **Locutor:** ¡Ojalá! Y lo de la salud… ¡toco madera!  
-- **Géminis:** Estos días vas a estar un poco celoso, pero una conversación con tu pareja lo va a arreglar todo.
+- **Géminis:** Estos días vas a estar un poco celoso: respira, que no es para tanto.
 - **Cáncer:** Alguien de tu familia te va a llamar con una noticia muy buena.
 - **Leo:** En el amor, todo va a ir muy bien: ¡vas a estar más guapo que nunca!
 - **Virgo:** Si buscas trabajo, esta semana lo vas a encontrar.
@@ -27,7 +27,7 @@ Comprobado con script: las 21 piezas nuevas; ninguna palabra de la lista antigua
 **Tía Pepa:** ¡Qué va! A mí las estrellas nunca me dicen nada… ¡Hasta la semana que viene!  
 **Locutor:** ¡Gracias, tía Pepa! ¡Hasta luego!  
 
-Palabras extra: la tía Pepa, el horóscopo, dime, pues, las estrellas, contenta contigo (DLE contento 1.a), estos días, celoso, una conversación, arreglar (DLE 1 «Que tiene celos»), la familia, una noticia, más guapo que nunca, si buscas, llegar, cuando menos lo esperas, poner nervioso (DLE nervioso: antónimo tranquilo), el momento, decir que sí, algo nuevo, no tienes nada que perder, por fin, ¡cuidado!, gastar (DLE 1 «Emplear el dinero en algo»), nunca, nada, tomar decisiones importantes.
+Palabras extra: la tía Pepa, el horóscopo, dime, pues, las estrellas, contenta contigo (DLE contento 1.a), estos días, celoso, respira (DLE 1 «Que tiene celos»), la familia, una noticia, más guapo que nunca, si buscas, llegar, cuando menos lo esperas, poner nervioso (DLE nervioso: antónimo tranquilo), el momento, decir que sí, algo nuevo, no tienes nada que perder, por fin, ¡cuidado!, gastar (DLE 1 «Emplear el dinero en algo»), nunca, nada, tomar decisiones importantes.
 
 ---
 

@@ -1,4 +1,4 @@
-# Clase 2 · Palabras nuevas para el horóscopo (propuesta, 2026-12-11)
+# Clase 2 · «Lo que dicen las estrellas» · Palabras (aprobadas por kopa 2026-12-11; «¡No es para tanto!» añadida por kopa 2026-12-12; frase hecha elegida: B «estar en las nubes»)
 
 Escena: el alumno escucha el horóscopo del finde en la radio y lo comenta con un amigo
 (amor, dinero, salud, trabajo, suerte; cómo es alguien; reacciones). Criterios de kopa (2026-12-11).
@@ -26,6 +26,7 @@ Las 21 palabras antiguas («Mi primer amigo en España») se guardan para una cl
 | 18 | ¡Qué va! | ke ba | dosł. „co idzie!” (używa się jak: skąd!, gdzie tam!) | ¿Tienes pareja? –¡Qué va! |
 | 19 | ¡Madre mía! | madre mia | dosł. „matko moja!” (używa się jak: o matko!) | ¡Madre mía, qué suerte! |
 | 20 | ¡Toco madera! | toko madera | dosł. „dotykam drewna” (używa się jak: odpukać!) | De salud, muy bien… ¡toco madera! |
+| 21 | ¡No es para tanto! | no es para tanto | dosł. „to nie jest aż na tyle” (używa się jak: bez przesady!, to nic takiego) | –¡Madre mía, qué semana! –Tranquilo, no es para tanto. |
 
 Frase hecha (kopa elige una):
 - A. nacer con estrella [nather kon estreja]: dosł. „urodzić się z gwiazdą” (używa się jak: urodzić się pod szczęśliwą gwiazdą). Los Leo nacen con estrella.
