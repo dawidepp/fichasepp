@@ -25,9 +25,9 @@ table{border-collapse:separate;border-spacing:0;width:100%;margin:8px 0;font-siz
 tr{break-inside:avoid;page-break-inside:avoid}
 th,td{padding:4px 7px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
 tr:last-child td{border-bottom:none}
-td:first-child{white-space:nowrap}
-td:nth-child(2){width:17%;font-weight:bold;color:var(--red)}
-td:nth-child(4){width:22%;background:var(--teal-soft) !important}
+table.plan td:first-child{white-space:nowrap}
+table.plan td:nth-child(2){width:17%;font-weight:bold;color:var(--red)}
+table.plan td:nth-child(4){width:22%;background:var(--teal-soft) !important}
 th{background:var(--red);color:#fff}
 tr:nth-child(even) td{background:#faf8f5}
 """
@@ -35,6 +35,8 @@ partes = []
 for f in mds:
     t = open(f, encoding='utf-8').read()
     body = markdown.markdown(t, extensions=['tables', 'sane_lists'])
+    # la tabla del plan (cabecera «Min.») lleva su estilo propio
+    body = re.sub(r'<table>(\s*<thead>\s*<tr>\s*<th>Min\.</th>)', r'<table class="plan">\1', body)
     # «Enlaces de la clase» en recuadro
     body = re.sub(r'(<h2>Enlaces de la clase</h2>\s*<ul>.*?</ul>)', r'<blockquote>\1</blockquote>', body, flags=re.S)
     partes.append(f'<section class="part">{body}</section>')
