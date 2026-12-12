@@ -1,7 +1,7 @@
 # Clase 2 · «Lo que dicen las estrellas» · Texto principal: el horóscopo de la semana en la radio (versión final, 2026-12-12)
 
 kopa (2026-12-12) aprueba la v5 («me gusta ahora, eso es») con 3 cambios (y después Géminis con la frase de kopa «respira, que no es para tanto», que entra en la lista): la astróloga se llama «tía Pepa» (antes Madame Pepa); Géminis: nueva segunda parte; Piscis: más lógico («estar en las nubes» = despistado → no es buen momento para decisiones importantes). Estilo de horóscopos reales de prensa española (¡Hola!, Diez Minutos, Lecturas); las reacciones las dice el locutor (dos voces).
-kopa (2026-12-12): «trabajo» salía 4 veces → Aries, Virgo y Escorpio reescritos; queda solo «Trabajas» (Capricornio).
+kopa (2026-12-12): «trabajo» salía 4 veces → Aries, Virgo y Escorpio reescritos; queda solo «Trabajas» (Capricornio). Después (kopa): la tía Pepa empieza respondiendo al locutor con Tauro y luego sigue con los demás signos.
 Comprobado con script: las 22 fichas de la clase 2; ninguna palabra de la lista antigua; 16 × ir a + infinitivo. Clase 1: buenos días, hola, ¿qué tal?, gracias, hasta luego, soy (de «soy de…»), trabajas (de «trabajo en…»), quieres (de «quiero…»).
 «Tía Pepa»: búsqueda web (2026-12-12) sin ninguna astróloga o vidente real con ese nombre.
 
@@ -10,10 +10,10 @@ Comprobado con script: las 22 fichas de la clase 2; ninguna palabra de la lista 
 **Locutor:** Tía Pepa, ¿qué va a pasar esta semana?  
 **Tía Pepa:** Muchas cosas… Pero primero dime: ¿de qué signo eres?  
 **Locutor:** Soy Tauro.  
-**Tía Pepa:** Pues vamos a ver lo que dicen las estrellas.  
-- **Aries:** Esta semana tu jefa va a estar muy contenta contigo: ¡sigue así!
-- **Tauro:** Vas a tener mucha suerte y, de salud, vas a estar muy bien.
+**Tía Pepa:** ¡Ah, Tauro! Pues vas a tener mucha suerte y, de salud, vas a estar muy bien.  
 **Locutor:** ¡Ojalá! Y lo de la salud… ¡toco madera!  
+**Tía Pepa:** Y ahora, vamos a ver lo que dicen las estrellas para los demás signos.  
+- **Aries:** Esta semana tu jefa va a estar muy contenta contigo: ¡sigue así!
 - **Géminis:** Estos días vas a estar un poco celoso: respira, que no es para tanto.
 - **Cáncer:** Alguien de tu familia te va a llamar con una noticia muy buena.
 - **Leo:** En el amor, todo va a ir muy bien: ¡vas a estar más guapo que nunca!
