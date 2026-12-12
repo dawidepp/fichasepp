@@ -71,3 +71,4 @@ Estilo comprobado en varios horóscopos reales de la prensa española, leídos e
 - Diez Minutos, «Horóscopo diario 12 diciembre 2026» (apartados Suerte / Trabajo / Amor; frases cortas: «si no tienes pareja…», «una llamada inesperada», avisos sobre gastos).
 - Lecturas, «Horóscopo semanal. Del 7 al 13 de diciembre del 2026» (resumen de una frase por signo, con el signo dentro de la frase; temas: trabajo, dinero, pareja, celos, «darás con un amor muy especial»).
 - DLE: celoso 1; contento 1.a; nervioso (antónimo tranquilo); gastar 1; noticia 1.a.
+- Versión final (2026-12-12): la astróloga pasa a llamarse «tía Pepa» (petición de kopa); búsqueda web sin ninguna astróloga o vidente real con ese nombre. «tía» como apelativo cariñoso: DLE tío, a 4 «apelativo para designar a un amigo o compañero» (ya comprobado para la clase 2 antigua).
