@@ -1,0 +1,10 @@
+# Clase 2 · Ejercicios de reserva (para la guía, «Si te sobra tiempo»)
+
+kopa 20:40: ejercicios a mano por si sobra tiempo. Cortos (≈5 min), variados, sin repetir ideas de la clase; usan fichas 1 y 2 y la gramática (ir a + infinitivo; presente).
+
+1. ¡Qué suerte! / ¡Qué mala suerte! (hablar, presente). Historia en cadena: el profe empieza «Hoy es martes 13 y pierdo el móvil.» El alumno sigue con «¡Qué mala suerte! Pero…» o «¡Qué suerte!…» y añade una frase en presente. Se alterna suerte / mala suerte. Punto extra por cada palabra de las fichas. Arranques: «Gano 500 euros en un concurso de la radio.» · «Una persona muy guapa me mira en un bar.» · «Mi jefa me llama un sábado a las ocho de la mañana.» Online: igual.
+2. Dos verdades y una mentira (presente yo / tú). El alumno dice 3 frases sobre él (una es mentira), con al menos un verbo irregular. El profe pregunta con tú («¿Juegas a la lotería?») y adivina la mentira. Luego al revés. Modelo del profe: «Tengo un San Pancracio en casa. Juego a la lotería todas las semanas. Nunca pierdo las llaves.» Online: igual.
+3. ¿Qué palabra es? (vocabulario fichas 1 y 2). El alumno elige una palabra de la lista de vocabulario y la explica sin decirla; el profe adivina. Luego al revés. Ayudas: «Es una persona…», «Lo dices cuando…», «Es lo contrario de…». Ejemplos: «Lo dices cuando no quieres mala suerte.» → ¡Toco madera! · «Es lo contrario de ganar.» → perder · «La pides en el bar al final.» → la cuenta. Online: igual (el alumno mira la lista del PDF).
+4. ¿Qué ha cambiado? (escuchar, texto de la radio). Con el libro cerrado, el profe lee 5 frases de la tía Pepa con una palabra cambiada; el alumno dice cuál y la corrige. Leo: «…todo va a ir muy mal…» (bien) · Virgo: «…vas a encontrar el coche perfecto.» (piso) · Acuario: «Cuidado con el amor: esta semana vas a gastar mucho.» (dinero) · Cáncer: «…con una noticia muy mala.» (buena) · Capricornio: «Trabajas poco y por fin vas a ganar más dinero.» (mucho). Online: igual.
+
+DLE: «por desgracia» loc. adv.; «lo contrario». «¡Qué suerte!» / «¡Qué mala suerte!» = suerte (DLE) + exclamación con qué.
