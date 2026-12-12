@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Clase 2 · Lo que dicen las estrellas</title>
+<style>
+@page{size:A4;margin:14mm 15mm 16mm}
+:root{--red:#b04742;--red-soft:#faedec;--gold:#dea538;--gold-soft:#fcf5e6;--ink:#1f2328;--muted:#5d6470;--line:#e3e0da;--teal:#2f7178;--teal-soft:#e8f3f4}
+*{box-sizing:border-box}
+body{font-family:"DejaVu Sans",Arial,sans-serif;font-size:10pt;line-height:1.45;color:var(--ink);margin:0}
+i{font-style:italic}
+p{margin:5px 0}
+.es,.pl{display:inline;font-size:8pt;color:var(--muted);font-style:italic;margin:0 0 0 3px}
+.box-title .pl{font-weight:normal;text-transform:none;letter-spacing:0}
+
+/* Portada */
+.hero{background:var(--red);color:#fff;border-radius:14px;padding:16px 20px 14px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-30px;top:-30px;width:150px;height:150px;border-radius:50%;background:var(--gold);opacity:.9}
+.hero .stars{position:absolute;right:26px;top:18px;z-index:2;font-size:20pt;color:#fff;letter-spacing:6px}
+.kicker{font-size:8.5pt;letter-spacing:.14em;text-transform:uppercase;opacity:.9;position:relative;z-index:1}
+.hero h1{font-size:22pt;margin:4px 0 8px;position:relative;z-index:1}
+.who{display:flex;gap:18px;font-size:9.5pt;position:relative;z-index:1}
+.who b{font-weight:normal;opacity:.8;margin-right:4px}
+.goals{margin:10px 0 4px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:9pt}
+.goals .lbl{color:var(--muted);margin-right:2px}
+.chip{background:var(--gold-soft);border:1px solid #eedab0;border-radius:20px;padding:2px 10px}
+.goals-pl{margin:3px 0 4px;font-size:7.5pt;font-style:italic;color:var(--muted)}
+.goals-pl .chip{padding:1px 8px;background:#fff;border-color:#eadfc6}
+
+/* Apartados */
+.sec{margin-top:16px}
+.sec-h{display:flex;align-items:center;gap:10px;margin:0 0 6px;break-after:avoid;page-break-after:avoid}
+.num{flex:none;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font-weight:bold;display:flex;align-items:center;justify-content:center;font-size:11pt}
+.sec-h h2{font-size:14.5pt;margin:0;color:var(--red)}
+.sec-h .rule{flex:1;height:2px;background:var(--line)}
+.audio{flex:none;font-size:13pt;line-height:1.2;background:var(--teal-soft);color:var(--teal);border:1px solid #c5dfe1;border-radius:16px;padding:4px 22px;white-space:nowrap;font-weight:bold}
+a.audio{text-decoration:none}
+.newpage{break-before:page;page-break-before:always}
+
+/* Tablas */
+table{border-collapse:separate;border-spacing:0;width:100%;margin:8px 0;font-size:9pt;border:1px solid var(--line);border-radius:10px;overflow:hidden;break-inside:avoid;page-break-inside:avoid}
+th,td{padding:4px 7px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:none}
+th{background:var(--red);color:#fff;font-weight:bold}
+tbody tr:nth-child(even) td{background:#faf8f5}
+td.n{color:var(--muted);width:22px;text-align:right}
+td.es-w{font-weight:bold}
+td.wym{color:var(--teal)}
+.words{font-size:8.4pt}.words td{padding:2.6px 6px;line-height:1.3}.words th{padding:3px 6px}
+.words col.c1{width:20px}.words col.c2{width:21%}.words col.c3{width:31%}.words col.c4{width:16%}
+
+/* Recuadros */
+.box{border-radius:12px;padding:10px 14px;margin:10px 0;break-inside:avoid;page-break-inside:avoid}
+.box-title{font-weight:bold;font-size:10pt;margin-bottom:3px}
+.frase{background:var(--gold-soft);border:1px solid #eedab0}
+.frase .big{font-size:15pt;font-weight:bold;color:var(--red)}
+.note{background:var(--teal-soft);border-left:4px solid var(--teal);border-radius:8px}
+.note .box-title{color:var(--teal)}
+.read{background:#faf8f5;border:1px solid var(--line)}
+.extra{font-size:9pt}
+.gram{background:#fff;border:1px solid var(--line)}
+.gt{margin:5px 0;font-size:8.5pt}.gt th{background:#f1eee9;color:var(--ink);padding:3px 6px}.gt td{padding:2.5px 6px}
+.gt.typ td:first-child{font-weight:bold;width:110px}
+.conj td:first-child{width:36%}.conj td{padding:2px 6px}.conj .pr{color:var(--muted);font-size:7.5pt}
+.conj b.e{color:var(--red)}
+.irr td:first-child{font-weight:bold;width:92px;white-space:nowrap}.irr td:nth-child(2){width:46%}
+.bad{color:var(--red);font-weight:bold}.ok{color:var(--teal);font-weight:bold}
+.errs{margin:4px 0 0;font-size:9pt;line-height:1.6}
+.signos{display:grid;grid-template-columns:repeat(6,1fr);gap:4px 8px;font-size:8.5pt;margin:4px 0 0}
+.signos span{white-space:nowrap}.signos .pl{margin-left:2px}
+
+/* Textos */
+.wl{height:24px;border-bottom:1px dotted #a9a196;margin:0 4px 6px 0}
+.wlist .wl{position:relative;padding-left:22px}.wlist .wl b{position:absolute;left:0;bottom:2px;font-size:9pt}.wlist .wl b:not(.s){color:var(--muted)}
+.wgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 22px;margin:4px 0 2px}
+.wgrid .wl{position:relative;padding-left:18px}.wgrid .wl b{position:absolute;left:0;bottom:2px;font-size:9pt;color:var(--muted)}
+.dlg{padding:2px 14px;margin:10px 0}
+.dlg p{break-inside:avoid}.dlg ul.sg{break-inside:avoid;page-break-inside:avoid}
+.dlg p{display:flex;gap:10px;margin:2.5px 0}
+.dlg .sp{flex:none;width:66px;font-weight:bold}
+.dlg .sp.pepa{color:var(--red)}.dlg .sp.loc{color:var(--teal)}
+.dlg ul.sg{list-style:none;margin:3px 0 4px 76px;padding:8px 12px;background:var(--gold-soft);border-radius:10px;font-size:9.5pt}
+.dlg ul.sg li{margin:2px 0}
+.dlg ul.sg b{color:var(--red)}
+ol.q{margin:4px 0 0 18px;padding:0}
+ol.q li{margin:2px 0}
+
+/* Ejercicios */
+.ex{border:1px solid var(--line);border-radius:12px;padding:10px 14px 8px;margin:10px 0;break-inside:avoid;page-break-inside:avoid;background:#fff}
+.ex-h{display:flex;align-items:center;gap:9px;margin-bottom:4px}
+.ex-n{flex:none;width:22px;height:22px;border-radius:6px;background:var(--gold);color:#fff;font-weight:bold;display:flex;align-items:center;justify-content:center;font-size:10pt}
+.ex-h h3{margin:0;font-size:11pt}
+.sopa{margin:6px 0 2px 18px;padding:0}
+.sopa li{margin:3px 0}
+.qg{margin:3px 0 6px;padding-left:18px}.qg li{margin:2px 0}
+.reac{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.reac .chip{font-weight:bold;color:var(--red);font-size:9.5pt}
+.cols2{columns:2;column-gap:22px}
+.cols2 li{break-inside:avoid}
+.stars3{color:var(--gold);font-size:12pt;letter-spacing:2px}
+
+/* Test de revista */
+.test{border:2px solid var(--gold);border-radius:14px;padding:10px 16px 10px;margin:8px 0;background:#fffdf8;font-size:9.5pt;line-height:1.36;break-inside:avoid;page-break-inside:avoid}
+.test-h{display:flex;align-items:baseline;gap:10px;border-bottom:2px solid var(--gold);padding-bottom:5px;margin-bottom:6px}
+.test-h .lab{background:var(--red);color:#fff;font-weight:bold;font-size:8pt;letter-spacing:.12em;border-radius:4px;padding:2px 7px}
+.test-h .tt{font-size:15pt;font-weight:bold;color:var(--red)}
+.tq{break-inside:avoid;page-break-inside:avoid;margin:5px 0}
+.tq .qt{font-weight:bold}
+.tq ul{list-style:none;margin:2px 0 0 14px;padding:0}
+.tq li{margin:1px 0}
+.s{display:inline-block;width:15px;font-weight:bold}
+.s.f{color:#c0392b}.s.t{color:#9a6b12}.s.a{color:var(--teal)}.s.w{color:#3d6a9e}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;margin:4px 0 2px}
+.res div{break-inside:avoid;page-break-inside:avoid;border:1px solid var(--line);border-radius:10px;padding:5px 9px;font-size:8.6pt;line-height:1.35;background:#fff}
+.res .rt{display:block;font-weight:bold;margin-bottom:2px}
+.res .cons{display:block;margin-top:3px;color:var(--muted)}
+.res-h{font-weight:bold;margin:6px 0 0;break-after:avoid}
+
+/* Lo sabías */
+.quiz{background:var(--red-soft);border:1px solid #eed2cf}
+.quiz ol{margin:4px 0 0 18px;padding:0}
+.quiz li{margin:4px 0}
+.quiz li:after{content:"";display:block;clear:both}
+.quiz li .pl{display:block;margin:1px 0 0}
+.foto{float:right;width:30mm;margin:2px 0 4px 10px;text-align:center}
+.foto img{width:100%;border-radius:6px;display:block}
+.foto span{display:block;font-size:6.5pt;color:#5d6470;line-height:1.25;margin-top:2px}
+.creditos{font-size:6pt;color:#8a8f98;margin:6px 0 0;line-height:1.3}
+</style></head><body>
+
+<div class="hero">
+  <div class="stars">★ ✦ ★</div>
+  <div class="kicker">Español para polacos · Clase 2</div>
+  <h1>Lo que dicen las estrellas</h1>
+  <div class="who"><span><b>Profesor:</b>Kopa</span></div>
+</div>
+<div class="goals"><span class="lbl">Hoy aprendemos a:</span><span class="chip">hablar del futuro</span><span class="chip">reaccionar a una noticia</span><span class="chip">hablar de la suerte</span><span class="chip">conjugar verbos en presente</span></div>
+<div class="goals goals-pl"><span class="lbl">Dziś uczymy się:</span><span class="chip">mówić o przyszłości</span><span class="chip">reagować na nowiny</span><span class="chip">rozmawiać o szczęściu i pechu</span><span class="chip">odmieniać czasowniki w czasie teraźniejszym</span></div>
+
+<!-- 1 -->
+<div class="sec">
+  <div class="sec-h"><div class="num">1</div><h2>Vocabulario</h2><div class="rule"></div><a class="audio" href="https://dawidepp.github.io/fichasepp/clase2/#vocabulario">🎧</a></div>
+  <p>Imagina: es lunes, vas al trabajo en coche y en la radio empieza el horóscopo. Amor, dinero, salud, tu jefe… Con estas palabras entiendes lo que dicen las estrellas y reaccionas como un español: ¡Ojalá! ¡Qué va! ¡Toco madera! <span class="pl">Wyobraź sobie: jest poniedziałek, jedziesz samochodem do pracy, a w radiu zaczyna się horoskop. Miłość, pieniądze, zdrowie, twój szef… Z tymi słowami zrozumiesz, co mówią gwiazdy, i zareagujesz jak Hiszpan: ¡Ojalá! ¡Qué va! ¡Toco madera!</span></p>
+  <table class="words"><colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"><col></colgroup>
+  <thead><tr><th>#</th><th>Español</th><th>Polaco</th><th>Pronunciación</th><th>Ejemplo</th></tr></thead><tbody>
+  <tr><td class="n">1</td><td class="es-w">pasar</td><td>dziać się, stać się</td><td class="wym">pasar</td><td><i>¿Qué va a pasar esta semana?</i></td></tr>
+  <tr><td class="n">2</td><td class="es-w">tener suerte</td><td>mieć szczęście</td><td class="wym">tener suerte</td><td><i>¡Hoy tienes suerte!</i></td></tr>
+  <tr><td class="n">3</td><td class="es-w">encontrar</td><td>znaleźć</td><td class="wym">enkontrar</td><td><i>Vas a encontrar trabajo.</i></td></tr>
+  <tr><td class="n">4</td><td class="es-w">ganar</td><td>zarobić; wygrać</td><td class="wym">ganar</td><td><i>Vas a ganar mucho dinero.</i></td></tr>
+  <tr><td class="n">5</td><td class="es-w">perder</td><td>zgubić; stracić, przegrać</td><td class="wym">perder</td><td><i>Hoy no vas a perder dinero.</i></td></tr>
+  <tr><td class="n">6</td><td class="es-w">llamar</td><td>dzwonić (do kogoś)</td><td class="wym">jamar</td><td><i>Tu jefe te va a llamar.</i></td></tr>
+  <tr><td class="n">7</td><td class="es-w">el amor</td><td>miłość</td><td class="wym">el amor</td><td><i>En el amor, tienes suerte.</i></td></tr>
+  <tr><td class="n">8</td><td class="es-w">el dinero</td><td>pieniądze</td><td class="wym">el dinero</td><td><i>No tengo dinero.</i></td></tr>
+  <tr><td class="n">9</td><td class="es-w">la salud</td><td>zdrowie (¡Salud! = na zdrowie!)</td><td class="wym">la salud</td><td><i>¿Y la salud? –Bien, gracias.</i></td></tr>
+  <tr><td class="n">10</td><td class="es-w">la semana</td><td>tydzień</td><td class="wym">la semana</td><td><i>Esta semana trabajo mucho.</i></td></tr>
+  <tr><td class="n">11</td><td class="es-w">el jefe / la jefa</td><td>szef / szefowa</td><td class="wym">el hefe / la hefa</td><td><i>Mi jefa es un poco pesada.</i></td></tr>
+  <tr><td class="n">12</td><td class="es-w">la pareja</td><td>dosł. „para” (używa się jak: partner, partnerka)</td><td class="wym">la pareha</td><td><i>¿Tienes pareja?</i></td></tr>
+  <tr><td class="n">13</td><td class="es-w">guapo / guapa</td><td>przystojny / ładna</td><td class="wym">guapo / guapa</td><td><i>¡Qué guapa estás hoy!</i></td></tr>
+  <tr><td class="n">14</td><td class="es-w">pesado / pesada</td><td>dosł. „ciężki” (używa się jak: męczący, namolny)</td><td class="wym">pesado / pesada</td><td><i>¡Qué pesado eres!</i></td></tr>
+  <tr><td class="n">15</td><td class="es-w">tranquilo / tranquila</td><td>spokojny / spokojna (¡Tranquilo! = spokojnie!)</td><td class="wym">trankilo / trankila</td><td><i>Esta semana va a ser tranquila.</i></td></tr>
+  <tr><td class="n">16</td><td class="es-w">¿De qué signo eres?</td><td>dosł. „z jakiego znaku jesteś?” (używa się jak: spod jakiego jesteś znaku?)</td><td class="wym">de ke signo eres</td><td><i>¿De qué signo eres? –Soy Leo.</i></td></tr>
+  <tr><td class="n">17</td><td class="es-w">¡Ojalá!</td><td>oby!</td><td class="wym">ohala</td><td><i>Vas a ganar dinero. –¡Ojalá!</i></td></tr>
+  <tr><td class="n">18</td><td class="es-w">¡Qué va!</td><td>dosł. „co idzie!” (używa się jak: skąd!, gdzie tam!)</td><td class="wym">ke ba</td><td><i>¿Tienes pareja? –¡Qué va!</i></td></tr>
+  <tr><td class="n">19</td><td class="es-w">¡Madre mía!</td><td>dosł. „matko moja!” (używa się jak: o matko!)</td><td class="wym">madre mia</td><td><i>¡Madre mía, qué suerte!</i></td></tr>
+  <tr><td class="n">20</td><td class="es-w">¡Toco madera!</td><td>dosł. „dotykam drewna” (używa się jak: odpukać!)</td><td class="wym">toko madera</td><td><i>De salud, muy bien… ¡toco madera!</i></td></tr>
+  <tr><td class="n">21</td><td class="es-w">¡No es para tanto!</td><td>dosł. „to nie jest aż na tyle” (używa się jak: bez przesady!, to nic takiego)</td><td class="wym">no es para tanto</td><td><i>–¡Madre mía, qué semana! –Tranquilo, no es para tanto.</i></td></tr>
+  </tbody></table>
+</div>
+
+<div class="box frase">
+  <div class="box-title">Frase hecha</div>
+  <div><span class="big">Estar en las nubes</span> <span style="color:var(--teal)">(estar en las nubes)</span> = dosł. „być w chmurach” (używa się jak: bujać w obłokach)</div>
+  <p>Se dice de alguien despistado, que piensa en otras cosas y no se entera de lo que pasa. <i>–¿Me escuchas? –Perdona, hoy estoy en las nubes.</i> <span class="pl">Mówi się tak o kimś roztargnionym, kto myśli o czymś innym i nie zauważa, co się dzieje.</span></p>
+  <p style="margin-top:6px"><b>También se usa así:</b> <span class="pl">Można go też używać tak:</span></p>
+  <ul class="qg">
+    <li><i>Presta atención, ¡estás en las nubes!</i><span class="pl">Uważaj, bujasz w obłokach!</span></li>
+    <li><i>Desde que tiene pareja, está en las nubes.</i><span class="pl">Odkąd ma partnera, buja w obłokach.</span></li>
+    <li><i>En las reuniones de trabajo siempre estoy en las nubes.</i><span class="pl">Na zebraniach w pracy zawsze bujam w obłokach.</span></li>
+  </ul>
+  <p style="font-size:9pt"><b>Ojo:</b> <i>estar por las nubes</i> es otra cosa: «ser muy caro». <i>Los pisos en Madrid están por las nubes.</i> <span class="pl"><b>Uwaga:</b> <i>estar por las nubes</i> to coś innego: „być bardzo drogim”. Mieszkania w Madrycie są strasznie drogie.</span></p>
+</div>
+
+<!-- 2 -->
+<div class="sec">
+  <div class="sec-h"><div class="num">2</div><h2>En la radio: el horóscopo de la tía Pepa</h2><div class="rule"></div><a class="audio" href="https://dawidepp.github.io/fichasepp/clase2/#horoscopo">🎧</a></div>
+  <p>Es lunes por la mañana. En tu programa de radio favorito, la tía Pepa cuenta lo que dicen las estrellas para esta semana. ¿Tienes suerte en el amor? ¿Y con el dinero? Escúchala primero sin leer y luego otra vez, leyendo. <span class="pl">Jest poniedziałek rano. W twojej ulubionej audycji radiowej ciocia Pepa opowiada, co mówią gwiazdy na ten tydzień. Masz szczęście w miłości? A w pieniądzach? Posłuchaj najpierw bez czytania, a potem jeszcze raz, czytając.</span></p>
+  <div class="box read">
+    <div class="box-title">Los signos del zodiaco <span class="pl">Znaki zodiaku</span></div>
+    <div class="signos">
+      <span>Aries<span class="pl">Baran</span></span><span>Tauro<span class="pl">Byk</span></span><span>Géminis<span class="pl">Bliźnięta</span></span><span>Cáncer<span class="pl">Rak</span></span><span>Leo<span class="pl">Lew</span></span><span>Virgo<span class="pl">Panna</span></span>
+      <span>Libra<span class="pl">Waga</span></span><span>Escorpio<span class="pl">Skorpion</span></span><span>Sagitario<span class="pl">Strzelec</span></span><span>Capricornio<span class="pl">Koziorożec</span></span><span>Acuario<span class="pl">Wodnik</span></span><span>Piscis<span class="pl">Ryby</span></span>
+    </div>
+  </div>
+  <div class="box note">
+    <div class="box-title">Primera escucha, sin leer <span class="pl">Pierwsze słuchanie, bez czytania</span></div>
+    <p style="margin:0">¿De qué signo es el locutor? <span class="pl">Spod jakiego znaku jest prowadzący?</span></p>
+    <div class="wl" style="width:60%"></div>
+  </div>
+  <div class="dlg">
+    <p><span class="sp loc">Locutor</span><span>¡Buenos días! Hoy está con nosotros la tía Pepa, con el horóscopo de la semana. ¡Hola, tía Pepa! ¿Qué tal?</span></p>
+    <p><span class="sp pepa">Tía Pepa</span><span>¡Hola, guapo! Muy bien, gracias.</span></p>
+    <p><span class="sp loc">Locutor</span><span>Tía Pepa, ¿qué va a pasar esta semana?</span></p>
+    <p><span class="sp pepa">Tía Pepa</span><span>Muchas cosas… Pero primero dime: ¿de qué signo eres?</span></p>
+    <p><span class="sp loc">Locutor</span><span>Soy Tauro.</span></p>
+    <p><span class="sp pepa">Tía Pepa</span><span>¡Ah, Tauro! Pues vas a tener mucha suerte y, de salud, vas a estar muy bien.</span></p>
+    <p><span class="sp loc">Locutor</span><span>¡Ojalá! Y lo de la salud… ¡toco madera!</span></p>
+    <p><span class="sp pepa">Tía Pepa</span><span>Y ahora, vamos a ver lo que dicen las estrellas para los demás signos.</span></p>
+    <ul class="sg">
+      <li><b>Aries:</b> Esta semana tu jefa va a estar muy contenta contigo: ¡sigue así!</li>
+      <li><b>Géminis:</b> Estos días vas a estar un poco celoso: respira, que no es para tanto.</li>
+      <li><b>Cáncer:</b> Alguien de tu familia te va a llamar con una noticia muy buena.</li>
+      <li><b>Leo:</b> En el amor, todo va a ir muy bien: ¡vas a estar más guapo que nunca!</li>
+      <li><b>Virgo:</b> Si quieres cambiar de casa, esta semana vas a encontrar el piso perfecto.</li>
+      <li><b>Libra:</b> Si no tienes pareja, el amor va a llegar cuando menos lo esperas.</li>
+      <li><b>Escorpio:</b> Un vecino un poco pesado te va a poner nervioso, pero tú, tranquilo.</li>
+      <li><b>Sagitario:</b> Es el momento de decir que sí a algo nuevo: no tienes nada que perder.</li>
+      <li><b>Capricornio:</b> Trabajas mucho y por fin vas a ganar más dinero.</li>
+      <li><b>Acuario:</b> Cuidado con el dinero: esta semana vas a gastar mucho.</li>
+      <li><b>Piscis:</b> Esta semana vas a estar un poco en las nubes, así que no es buen momento para tomar decisiones importantes.</li>
+    </ul>
+    <p><span class="sp loc">Locutor</span><span>¡Madre mía, tía Pepa, qué semana! ¿Y tú? ¿Vas a tener suerte?</span></p>
+    <p><span class="sp pepa">Tía Pepa</span><span>¡Qué va! A mí las estrellas nunca me dicen nada… ¡Hasta la semana que viene!</span></p>
+    <p><span class="sp loc">Locutor</span><span>¡Gracias, tía Pepa! ¡Hasta luego!</span></p>
+  </div>
+  <div class="box read extra">
+    <div class="box-title">Palabras extra del horóscopo</div>
+    <i>el locutor</i> = prowadzący (w radiu) · <i>la tía</i> = ciocia · <i>dime</i> = powiedz mi · <i>los demás</i> = pozostali · <i>contenta contigo</i> = zadowolona z ciebie · <i>¡sigue así!</i> = tak trzymaj! · <i>celoso</i> = zazdrosny · <i>respira</i> = oddychaj (weź oddech) · <i>una noticia</i> = wiadomość · <i>cambiar de casa</i> = przeprowadzić się · <i>el piso</i> = mieszkanie · <i>cuando menos lo esperas</i> = kiedy najmniej się tego spodziewasz · <i>el vecino</i> = sąsiad · <i>poner nervioso</i> = denerwować · <i>no tienes nada que perder</i> = nie masz nic do stracenia · <i>por fin</i> = wreszcie · <i>gastar</i> = wydawać (pieniądze) · <i>tomar decisiones</i> = podejmować decyzje · <i>la semana que viene</i> = przyszły tydzień
+  </div>
+  <div class="box note">
+    <div class="box-title" style="font-size:12pt;margin-bottom:9px">¿Lo has pillado? <span class="pl">(potocznie: Kumasz to?)</span></div>
+    <ol class="q">
+      <li>¿Por qué dice el locutor «¡toco madera!»?<div class="wl"></div><div class="wl"></div></li>
+      <li>¿Qué signo tiene que tener cuidado con el dinero?<div class="wl"></div></li>
+      <li>Buscas piso. ¿Para qué signo es una buena semana?<div class="wl"></div></li>
+      <li>¿Por qué la tía Pepa dice «¡Qué va!» al final?<div class="wl"></div><div class="wl"></div></li>
+    </ol>
+  </div>
+
+  <div class="box gram">
+    <div class="box-title">Jak mówić o przyszłości: ir a + bezokolicznik</div>
+    <p style="margin:0">Żeby powiedzieć, co zrobisz albo co się wydarzy, używasz czasownika <b>ir</b> (iść) + <b>a</b> + bezokolicznik. Działa jak polskie „idę spać” albo angielskie „going to”. Odmieniasz tylko <b>ir</b>: <b><i>voy, vas, va, vamos, vais, van</i></b>. Bezokolicznik się nie zmienia.</p>
+    <table class="gt typ">
+      <thead><tr><th>Zdanie</th><th>Wzór</th><th>Przykład</th></tr></thead>
+      <tbody>
+      <tr><td>twierdzące</td><td>ir + a + bezokolicznik</td><td><b><i>Vas a tener mucha suerte.</i></b></td></tr>
+      <tr><td>przeczące</td><td><b>no</b> + ir + a + bezokolicznik</td><td><b><i>No voy a perder dinero.</i></b></td></tr>
+      <tr><td>pytające</td><td><b>¿</b> (qué, dónde…) + ir + a + bezokolicznik <b>?</b></td><td><b><i>¿Qué va a pasar esta semana?</i></b></td></tr>
+      </tbody>
+    </table>
+    <div class="errs"><span class="bad">✗</span> <i>Voy llamar.</i> → <span class="ok">✓</span> <b><i>Voy a llamar.</i></b> &nbsp;&nbsp;·&nbsp;&nbsp; <span class="bad">✗</span> <i>Vas a tienes suerte.</i> → <span class="ok">✓</span> <b><i>Vas a tener suerte.</i></b></div>
+  </div>
+</div>
+
+<!-- Ejercicios texto 1 -->
+<div class="sec">
+  <div class="ex">
+    <div class="ex-h"><div class="ex-n">1</div><h3>¡Toco madera! <span class="pl" style="font-weight:normal">Odpukać!</span></h3></div>
+    <p>Tu profe lee una predicción de la tía Pepa y tú reaccionas, rápido, con una de estas expresiones. Luego cambiad los papeles: lees tú y reacciona tu profe. <span class="pl">Nauczyciel czyta przepowiednię cioci Pepy, a ty szybko reagujesz jednym z tych wyrażeń. Potem zamieńcie się rolami: ty czytasz, a nauczyciel reaguje.</span></p>
+    <div class="reac"><span class="chip">¡Ojalá!</span><span class="chip">¡Qué va!</span><span class="chip">¡Madre mía!</span><span class="chip">¡Toco madera!</span><span class="chip">¡No es para tanto!</span></div>
+    <ol class="sopa cols2">
+      <li>Vas a ganar mucho dinero.</li>
+      <li>Tu jefe te va a llamar el domingo.</li>
+      <li>Esta semana vas a perder el móvil.</li>
+      <li>Vas a encontrar el amor en un bar.</li>
+      <li>De salud, vas a estar muy bien.</li>
+      <li>Tu pareja va a estar un poco celosa.</li>
+      <li>Vas a tener mucha suerte con la lotería.</li>
+      <li>Tu vecino pesado va a hacer una fiesta toda la noche.</li>
+    </ol>
+  </div>
+
+  <div class="ex">
+    <div class="ex-h"><div class="ex-n">2</div><h3>Llamada en directo <span class="pl" style="font-weight:normal">Telefon na antenie</span></h3></div>
+    <p>Llamas al programa de radio para hablar con la tía Pepa. Tu profe es la tía Pepa. Sigue los pasos. Luego cambiad los papeles: ahora la astróloga eres tú. <span class="pl">Dzwonisz do audycji radiowej, żeby porozmawiać z ciocią Pepą. Nauczyciel jest ciocią Pepą. Postępuj według kroków. Potem zamieńcie się rolami: teraz ty jesteś astrolożką.</span></p>
+    <ol class="qg">
+      <li>Saluda. <span class="pl">Przywitaj się.</span></li>
+      <li>Preséntate: <i>me llamo…, soy de…, vivo en…, trabajo en…</i> <span class="pl">Przedstaw się.</span></li>
+      <li>Di tu signo. <span class="pl">Powiedz, spod jakiego jesteś znaku.</span></li>
+      <li>Pregunta por tu semana: <i>¿Voy a encontrar piso? ¿Voy a ganar más dinero?</i> <span class="pl">Zapytaj o swój tydzień.</span></li>
+      <li>Reacciona a la respuesta. <span class="pl">Zareaguj na odpowiedź.</span></li>
+      <li>Despídete. <span class="pl">Pożegnaj się.</span></li>
+    </ol>
+  </div>
+
+  <div class="ex">
+    <div class="ex-h"><div class="ex-n">3</div><h3>Mi semana de verdad <span class="pl" style="font-weight:normal">Mój prawdziwy tydzień</span></h3></div>
+    <p>La tía Pepa dice muchas cosas, pero ¿qué vas a hacer tú de verdad esta semana? Escribe 4 frases con «Voy a…»: sobre el trabajo, el dinero, el amor o la familia y la salud. Luego léelas en voz alta y tu profe reacciona. <span class="pl">Ciocia Pepa mówi dużo rzeczy, ale co ty naprawdę zrobisz w tym tygodniu? Napisz 4 zdania z „Voy a…”: o pracy, pieniądzach, miłości albo rodzinie i zdrowiu. Potem przeczytaj je na głos, a nauczyciel zareaguje.</span></p>
+    <p style="margin:2px 0 4px"><i>Ejemplo: Esta semana voy a trabajar mucho.</i></p>
+    <div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-h"><div class="ex-n">4</div><h3>Un horóscopo de verdad <span class="pl" style="font-weight:normal">Prawdziwy horoskop</span></h3></div>
+    <p>Abre en el móvil el horóscopo de tu signo en una revista española (tu profe te pasa el enlace). No tienes que entenderlo todo: busca palabras de tus fichas y escríbelas aquí. ¿Encuentras 3? Entonces la tía Pepa tiene un mensaje para ti: <span class="stars3">★★★</span> <b>¡Esta semana vas a tener mucha suerte!</b> <span class="pl">Otwórz w telefonie horoskop dla swojego znaku w hiszpańskim magazynie (nauczyciel prześle ci link). Nie musisz rozumieć wszystkiego: szukaj słów ze swoich fiszek i zapisz je tutaj. Znajdziesz 3? W takim razie ciocia Pepa ma dla ciebie wiadomość: w tym tygodniu będziesz mieć dużo szczęścia!</span></p>
+    <div class="wgrid" style="grid-template-columns:1fr 1fr 1fr"><div class="wl"><b>1</b></div><div class="wl"><b>2</b></div><div class="wl"><b>3</b></div></div>
+  </div>
+</div>
+
+<!-- 3 -->
+<div class="sec newpage">
+  <div class="sec-h"><div class="num">3</div><h2>En una revista: el test de las estrellas</h2><div class="rule"></div></div>
+  <p>Estás en la sala de espera del dentista y encuentras una revista con este test. ¿Te atreves? <span class="pl">Siedzisz w poczekalni u dentysty i znajdujesz magazyn z tym testem. Odważysz się?</span></p>
+  <div class="test">
+    <div class="test-h"><span class="lab">TEST</span><span class="tt">¿Qué dicen las estrellas de ti?</span></div>
+    <p style="margin:2px 0 6px">¿De qué signo eres? Vale… pero ¿y de qué elemento? Contesta a las preguntas, cuenta tus símbolos y descubre lo que dicen las estrellas de ti.</p>
+    <div class="tq"><div class="qt">1. Pierdes el móvil. ¿Qué haces?</div><ul>
+      <li><span class="s w">◆</span>¡Qué pena! Mis fotos, mis mensajes… ¡mi vida!</li>
+      <li><span class="s f">★</span>¡Madre mía! Lo busco por toda la casa… y lo tengo en la mano.</li>
+      <li><span class="s t">●</span>Perdona, ¿me dejas tu móvil? Llamo a mi número y lo encuentro en dos minutos.</li>
+      <li><span class="s a">▲</span>¡Socorro! ¿Y mis grupos de WhatsApp?</li></ul></div>
+    <div class="tq"><div class="qt">2. Ganas 500 euros en un concurso de la radio. ¿Qué vas a hacer con el dinero?</div><ul>
+      <li><span class="s t">●</span>¿Gastarlo? ¡Qué va! Lo voy a guardar: nunca se sabe.</li>
+      <li><span class="s a">▲</span>¡Qué guay! Voy a hacer un curso: ¿de guitarra?, ¿de cocina?, ¿de chino?</li>
+      <li><span class="s f">★</span>¡Esta noche invito yo a todo el bar!</li>
+      <li><span class="s w">◆</span>Voy a comprar regalos para mi familia y para mi pareja.</li></ul></div>
+    <div class="tq"><div class="qt">3. En un bar, una persona muy guapa te mira. ¿Y tú?</div><ul>
+      <li><span class="s f">★</span>Voy y le digo: «Hola, ¿cómo te llamas?».</li>
+      <li><span class="s w">◆</span>No hago nada… pero luego estoy en las nubes varios días.</li>
+      <li><span class="s a">▲</span>Le pido al camarero dos cañas y le llevo una.</li>
+      <li><span class="s t">●</span>Yo, tranquilo/a: seguro que viene a saludar.</li></ul></div>
+    <div class="tq"><div class="qt">4. Hoy tu jefe está muy pesado. ¿Cómo reaccionas?</div><ul>
+      <li><span class="s w">◆</span>Me pongo triste y no puedo dormir.</li>
+      <li><span class="s t">●</span>Hago mi trabajo y punto.</li>
+      <li><span class="s f">★</span>Le digo: «¡Qué pesado estás hoy!». Primero hablo y después pienso.</li>
+      <li><span class="s a">▲</span>¡No es para tanto! Mañana va a estar mejor.</li></ul></div>
+    <div class="tq"><div class="qt">5. Tu horóscopo dice: «Esta semana vas a tener mucha suerte». ¿Tu reacción?</div><ul>
+      <li><span class="s a">▲</span>¡Genial! Lo comparto en Instagram.</li>
+      <li><span class="s t">●</span>Gracias, pero yo no creo en los horóscopos.</li>
+      <li><span class="s w">◆</span>¡Ojalá! Y, por si acaso… ¡toco madera!</li>
+      <li><span class="s f">★</span>¡Perfecto! Hoy mismo compro lotería.</li></ul></div>
+    <div class="res-h">Resultados <span class="pl">(si tienes empate, lee los dos)</span></div>
+    <div class="res">
+      <div><span class="rt">Mayoría de <span class="s f" style="width:auto">★</span> · FUEGO <span class="pl">(Aries, Leo y Sagitario)</span></span>Tienes mucha energía y eres muy directo/a. Contigo siempre pasa algo y, en el amor, es todo o nada.<span class="cons">Un consejo de las estrellas: respira y cuenta hasta diez antes de abrir la boca.</span></div>
+      <div><span class="rt">Mayoría de <span class="s t" style="width:auto">●</span> · TIERRA <span class="pl">(Tauro, Virgo y Capricornio)</span></span>Eres práctico/a y nunca pierdes la cabeza. Con el dinero no tienes problemas.<span class="cons">Un consejo de las estrellas: de vez en cuando, ¡haz una locura!</span></div>
+      <div><span class="rt">Mayoría de <span class="s a" style="width:auto">▲</span> · AIRE <span class="pl">(Géminis, Libra y Acuario)</span></span>Hablas con todo el mundo: llamas, escribes, comentas… y cada semana tienes una idea nueva. ¡O tres!<span class="cons">Un consejo de las estrellas: habla menos y escucha más.</span></div>
+      <div><span class="rt">Mayoría de <span class="s w" style="width:auto">◆</span> · AGUA <span class="pl">(Cáncer, Escorpio y Piscis)</span></span>Eres muy sensible y siempre encuentras tiempo para los demás.<span class="cons">Un consejo de las estrellas: cuida tu salud. ¡Tú también eres importante!</span></div>
+    </div>
+  </div>
+  <div class="box read extra">
+    <div class="box-title">Palabras extra del test</div>
+    <i>¡qué pena!</i> = szkoda! · <i>buscar</i> = szukać · <i>¿me dejas…?</i> = pożyczysz mi…? · <i>¡socorro!</i> = ratunku! · <i>el concurso</i> = konkurs · <i>guardar</i> = odłożyć · <i>nunca se sabe</i> = nigdy nie wiadomo · <i>invito yo</i> = ja stawiam · <i>el regalo</i> = prezent · <i>seguro que</i> = na pewno · <i>ponerse triste</i> = posmutnieć · <i>y punto</i> = i kropka · <i>compartir</i> = udostępnić · <i>creer en</i> = wierzyć w · <i>por si acaso</i> = na wszelki wypadek · <i>hoy mismo</i> = jeszcze dziś · <i>la mayoría</i> = większość · <i>el empate</i> = remis · <i>perder la cabeza</i> = stracić głowę · <i>hacer una locura</i> = zrobić coś szalonego · <i>sensible</i> = wrażliwy (nie: rozsądny!) · <i>cuidar</i> = dbać o
+  </div>
+
+  <div class="box gram">
+    <div class="box-title">Odmiana czasowników w czasie teraźniejszym (presente)</div>
+    <p style="margin:0">W teście pytania są w formie <b>tú</b> (ty), a odpowiedzi w formie <b>yo</b> (ja): <b><i>¿Pierdes el móvil?</i></b> → <b><i>Llamo a mi número.</i></b> Każdy czasownik ma sześć form, tak jak po polsku (dzwonię, dzwonisz, dzwoni…). Końcówka mówi, kto wykonuje czynność, dlatego yo, tú itd. zwykle pomijasz. <b>Usted</b> (pan, pani) i <b>ustedes</b> (państwo) odmieniasz jak él i ellos, tak jak po polsku: pan dzwoni.</p>
+    <p style="margin:6px 0 0"><b>1. Czasowniki regularne.</b> Bezokolicznik kończy się na -ar, -er albo -ir. Odcinasz tę końcówkę i dodajesz nową:</p>
+    <table class="gt conj">
+      <thead><tr><th></th><th>llamar</th><th>creer</th><th>compartir</th></tr></thead>
+      <tbody>
+      <tr><td>yo <span class="pr">(ja)</span></td><td>llam<b class="e">o</b></td><td>cre<b class="e">o</b></td><td>compart<b class="e">o</b></td></tr>
+      <tr><td>tú <span class="pr">(ty)</span></td><td>llam<b class="e">as</b></td><td>cre<b class="e">es</b></td><td>compart<b class="e">es</b></td></tr>
+      <tr><td>él, ella, usted <span class="pr">(on, ona, pan, pani)</span></td><td>llam<b class="e">a</b></td><td>cre<b class="e">e</b></td><td>compart<b class="e">e</b></td></tr>
+      <tr><td>nosotros, nosotras <span class="pr">(my)</span></td><td>llam<b class="e">amos</b></td><td>cre<b class="e">emos</b></td><td>compart<b class="e">imos</b></td></tr>
+      <tr><td>vosotros, vosotras <span class="pr">(wy)</span></td><td>llam<b class="e">áis</b></td><td>cre<b class="e">éis</b></td><td>compart<b class="e">ís</b></td></tr>
+      <tr><td>ellos, ellas, ustedes <span class="pr">(oni, one, państwo)</span></td><td>llam<b class="e">an</b></td><td>cre<b class="e">en</b></td><td>compart<b class="e">en</b></td></tr>
+      </tbody>
+    </table>
+    <p style="margin:0;font-size:9pt">Czasowniki na -er i -ir różnią się tylko w formach nosotros i vosotros.</p>
+    <p style="margin:6px 0 0"><b>2. Czasowniki nieregularne.</b> Niektóre częste czasowniki zmieniają temat, ale końcówki mają takie same jak regularne. W teście są trzy grupy:</p>
+    <table class="gt irr">
+      <thead><tr><th>Grupa</th><th>Wzór</th><th>Przykład</th></tr></thead>
+      <tbody>
+      <tr><td>e → ie</td><td>perder: <b>pierdo, pierdes, pierde</b>, perdemos, perdéis, <b>pierden</b></td><td><b><i>Pierdes el móvil.</i></b><br><b><i>Primero hablo y después pienso.</i></b></td></tr>
+      <tr><td>o → ue</td><td>encontrar: <b>encuentro, encuentras, encuentra</b>, encontramos, encontráis, <b>encuentran</b></td><td><b><i>Lo encuentro en dos minutos.</i></b><br><b><i>No puedo dormir.</i></b></td></tr>
+      <tr><td>-go w formie yo</td><td>hacer: <b>hago</b>, haces, hace, hacemos, hacéis, hacen</td><td><b><i>Hago mi trabajo y punto.</i></b><br><b><i>Me pongo triste.</i></b></td></tr>
+      </tbody>
+    </table>
+    <p style="margin:0;font-size:9pt">W grupach e → ie i o → ue formy nosotros i vosotros się nie zmieniają: perdemos, encontramos. <b>Tener</b> i <b>decir</b> mają dwie zmiany naraz: tengo, tienes, tiene, tenemos, tenéis, tienen; digo, dices, dice, decimos, decís, dicen. Z bezokolicznika nie widać, czy czasownik jest nieregularny, dlatego takie formy musisz zapamiętać.</p>
+    <div class="errs"><span class="bad">✗</span> <i>Yo perdo el móvil.</i> → <span class="ok">✓</span> <b><i>Pierdo el móvil.</i></b> &nbsp;·&nbsp; <span class="bad">✗</span> <i>Pierdemos el tren.</i> → <span class="ok">✓</span> <b><i>Perdemos el tren.</i></b> &nbsp;·&nbsp; <span class="bad">✗</span> <i>Yo haco mi trabajo.</i> → <span class="ok">✓</span> <b><i>Hago mi trabajo.</i></b></div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-h"><div class="ex-n">5</div><h3>Ahora pregunta tú <span class="pl" style="font-weight:normal">Teraz ty pytasz</span></h3></div>
+    <p>Hazle el test a tu profe: lee tú las preguntas. Antes de cada respuesta, adivina: «Creo que tú… ★». ¿Cuántas aciertas? Al final, pregúntale: «¿De qué signo eres?». ¿Coincide con su elemento? <span class="pl">Zrób test nauczycielowi: ty czytasz pytania. Przed każdą odpowiedzią zgadnij: „Creo que tú… ★”. Ile razy trafisz? Na koniec zapytaj: „¿De qué signo eres?”. Czy pasuje do jego żywiołu?</span></p>
+  </div>
+
+  <div class="ex">
+    <div class="ex-h"><div class="ex-n">6</div><h3>La pregunta número 6 <span class="pl" style="font-weight:normal">Pytanie numer 6</span></h3></div>
+    <p>Escribe una pregunta nueva para el test (con tú) y cuatro respuestas (con yo), una para cada elemento. Usa al menos 2 palabras de tus fichas. Luego házsela a tu profe y dile de qué elemento es su respuesta. <span class="pl">Napisz nowe pytanie do testu (w formie tú) i cztery odpowiedzi (w formie yo), po jednej dla każdego żywiołu. Użyj co najmniej 2 słów ze swoich fiszek. Potem zadaj je nauczycielowi i powiedz mu, z jakiego żywiołu jest jego odpowiedź.</span></p>
+    <div class="wlist">
+      <div class="wl"><b>6.</b></div><div class="wl"></div>
+      <div class="wl"><b class="s f">★</b></div><div class="wl"></div>
+      <div class="wl"><b class="s t">●</b></div><div class="wl"></div>
+      <div class="wl"><b class="s a">▲</b></div><div class="wl"></div>
+      <div class="wl"><b class="s w">◆</b></div><div class="wl"></div>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-h"><div class="ex-n">7</div><h3>¿Y tú, crees en las estrellas? <span class="pl" style="font-weight:normal">A ty wierzysz w gwiazdy?</span></h3></div>
+    <p>Contesta a estas preguntas y luego házselas a tu profe. <span class="pl">Odpowiedz na te pytania, a potem zadaj je nauczycielowi.</span></p>
+    <ol class="qg">
+      <li>¿Crees en los horóscopos? ¿Lees el horóscopo? ¿Dónde? <span class="pl">Wierzysz w horoskopy? Czytasz horoskop? Gdzie?</span></li>
+      <li>¿Tocas madera? ¿Llevas algo para la suerte? <span class="pl">Odpukujesz w drewno? Nosisz coś na szczęście?</span></li>
+      <li>Los españoles tocan madera. Y en Polonia, ¿qué hacemos para tener suerte? ¿Y qué da mala suerte? <span class="pl">Hiszpanie odpukują w drewno. A co robimy w Polsce, żeby mieć szczęście? A co przynosi pecha?</span></li>
+    </ol>
+  </div>
+</div>
+
+<!-- 4 -->
+<div class="sec">
+  <div class="sec-h"><div class="num">4</div><h2>¿Lo sabías?</h2><div class="rule"></div></div>
+  <div class="box quiz">
+    <div class="box-title">3 curiosidades sobre la suerte en España <span class="pl">3 ciekawostki o szczęściu i pechu w Hiszpanii.</span></div>
+    <ol>
+      <li><figure class="foto"><img src="img/clase2/marte-velazquez.jpg" alt=""><span>Marte, de Velázquez (Museo del Prado). <i>Mars, obraz Velázqueza.</i></span></figure><b>Cuidado con el martes 13.</b> En España, el día de mala suerte no es el viernes 13, sino el martes 13. Hay hasta un refrán: «En martes, ni te cases ni te embarques». El nombre «martes» viene de Marte, el dios romano de la guerra: quizá por eso tiene tan mala fama.<span class="pl">Uważaj na wtorek 13. W Hiszpanii pechowym dniem nie jest piątek 13., tylko wtorek 13. Jest nawet przysłowie: „We wtorek nie bierz ślubu ani nie wypływaj w morze”. Nazwa martes pochodzi od Marsa, rzymskiego boga wojny: może dlatego ten dzień ma tak złą sławę.</span></li>
+      <li><figure class="foto"><img src="img/clase2/san-pancracio-malaga.jpg" alt=""><span>San Pancracio, en una iglesia de Málaga. <i>Święty Pankracy w Maladze.</i></span></figure><b>Un santo con perejil.</b> En muchas tiendas de España hay una figura de San Pancracio con una ramita de perejil fresco. Dicen que trae salud y trabajo, y que funciona mejor si te la regalan. Su fiesta es el 12 de mayo.<span class="pl">Święty z pietruszką. W wielu hiszpańskich sklepach stoi figurka świętego Pankracego z gałązką świeżej pietruszki. Podobno przynosi zdrowie i pracę, a najlepiej działa, gdy dostaniesz ją w prezencie. Jego święto przypada 12 maja.</span></li>
+      <li><figure class="foto"><img src="img/clase2/quiosco-once.jpg" alt=""><span>Un quiosco de la ONCE, en Málaga. <i>Kiosk ONCE w Maladze.</i></span></figure><b>Un 13 con suerte.</b> En la calle vas a ver a vendedores del cupón de la ONCE, una lotería. Con el cupón puedes ganar dinero, y además ayudas: los vendedores son personas con discapacidad (más de 20.000) y el dinero de la ONCE es para personas ciegas o con otra discapacidad. Y la ONCE nació un 13: el 13 de diciembre de 1938.<span class="pl">Szczęśliwa trzynastka. Na ulicy zobaczysz sprzedawców kuponów ONCE (Krajowej Organizacji Niewidomych Hiszpanów), czyli loterii. Z kuponem możesz wygrać pieniądze, a przy okazji pomagasz: sprzedawcy to osoby z niepełnosprawnością (ponad 20 tysięcy), a pieniądze ONCE idą na osoby niewidome i z innymi niepełnosprawnościami. ONCE powstała trzynastego: 13 grudnia 1938 roku.</span></li>
+    </ol>
+    <p class="creditos">Fotos (Wikimedia Commons): «Dios Marte», Diego Velázquez, Museo del Prado, dominio público, recortada · «Malaga ig Sn Juan Bautista f14 - San Pancracio», Rodrigo Fernández, CC BY-SA 4.0, recortada · «Kiosko ONCE», Alhaurín de la Torre (Málaga), dominio público, recortada.</p>
+  </div>
+</div>
+
+<!-- 5 -->
+<div class="sec notas">
+  <div class="sec-h"><div class="num">5</div><h2>Mis apuntes</h2><div class="rule"></div></div>
+  <p style="margin:0 0 4px">Tu espacio: palabras nuevas, dudas, lo que te llame la atención en clase. <span class="pl">Twoje miejsce: nowe słowa, pytania, wszystko, co zwróci twoją uwagę na zajęciach.</span></p>
+  <div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div>
+</div>
+</body></html>
